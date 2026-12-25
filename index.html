@@ -4,371 +4,547 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b20">
-<title>AURA STAR — Beyond the Future</title>
+<meta name="theme-color" content="#080713">
+<meta name="description" content="AURA STAR — независимая технологическая экосистема. Разработка программного обеспечения, игр и цифровых продуктов.">
+<title>AURA STAR — Technology & Digital Products</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
 :root{
- --bg:#080b20;
- --panel:#101632;
- --blue:#3988ff;
- --purple:#8b5cf6;
- --text:#f4f5ff;
- --muted:#aab2d0;
+ --bg:#080713;
+ --surface:#100e20;
+ --surface2:#151229;
+ --line:rgba(181,158,255,.13);
+ --purple:#9865ff;
+ --purple2:#b38aff;
+ --blue:#668bff;
+ --text:#f4f1ff;
+ --muted:#a5a0bc;
+ --green:#9bd8bd;
+ --radius:18px;
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
  background:var(--bg);
  color:var(--text);
- font-family:Arial,Helvetica,sans-serif;
- overflow-x:hidden;
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
  line-height:1.65;
+ overflow-x:hidden;
 }
 body:before{
  content:"";
  position:fixed;
  inset:0;
- z-index:-2;
+ z-index:-1;
+ pointer-events:none;
  background:
- radial-gradient(ellipse at 15% 10%,#243b8a55,transparent 40%),
- radial-gradient(ellipse at 85% 40%,#7025a844,transparent 40%),
- linear-gradient(150deg,#080b20,#10102b 60%,#080b20);
+ radial-gradient(ellipse at 75% 8%,#57359a22,transparent 35%),
+ radial-gradient(ellipse at 5% 45%,#294b9c18,transparent 38%),
+ linear-gradient(150deg,#080713,#0b0a19 55%,#090713);
 }
 a{color:inherit;text-decoration:none}
 button,select{font:inherit}
 button{cursor:pointer}
-.container{width:min(1180px,92%);margin:auto}
+.container{width:min(1160px,91%);margin:auto}
+::selection{background:#8655e7;color:white}
 
 /* HEADER */
 header{
  position:sticky;
  top:0;
  z-index:100;
- background:#080b20ed;
- backdrop-filter:blur(18px);
- border-bottom:1px solid #ffffff12;
+ background:#080713eF;
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--line);
 }
 .nav{
- min-height:78px;
+ min-height:76px;
  display:flex;
  align-items:center;
  justify-content:space-between;
- gap:20px;
+ gap:25px;
 }
 .brand{
  display:flex;
  align-items:center;
- gap:12px;
- font-size:23px;
- font-weight:900;
- letter-spacing:3px;
+ gap:11px;
+ font-size:20px;
+ font-weight:850;
+ letter-spacing:2px;
  white-space:nowrap;
 }
-.logo{
- width:43px;height:43px;
- filter:drop-shadow(0 0 12px #548dff99);
-}
-.brand span{color:#78a7ff}
-.navlinks{
- display:flex;
- align-items:center;
- gap:23px;
-}
+.brand span{color:var(--purple2)}
+.logo{width:39px;height:39px}
+.navlinks{display:flex;align-items:center;gap:25px}
 .navlinks a{
  font-size:13px;
- color:#c9cce4;
+ color:#c3bdd8;
  transition:.2s;
 }
-.navlinks a:hover{color:#83aaff}
+.navlinks a:hover{color:white}
 .controls{display:flex;align-items:center;gap:12px}
 #language{
- background:#151b3b;
+ background:#171329;
  color:white;
- border:1px solid #5667a5;
- padding:10px;
- border-radius:10px;
- max-width:145px;
+ border:1px solid #ffffff20;
+ padding:9px 11px;
+ border-radius:9px;
+ outline:none;
 }
 .menu-btn{
  display:none;
- background:#202957;
+ border:1px solid var(--line);
  color:white;
- border:0;
- border-radius:10px;
- padding:10px 14px;
+ background:#171329;
+ padding:8px 13px;
+ border-radius:9px;
  font-size:20px;
 }
 .mobile-menu{
  display:none;
  position:fixed;
- z-index:150;
- top:78px;
+ top:76px;
  left:0;right:0;
- padding:22px;
- background:#0d1230;
- border-bottom:1px solid #5266b9;
+ z-index:120;
+ padding:24px 5%;
+ background:#100e20;
+ border-bottom:1px solid var(--line);
  box-shadow:0 20px 50px #0009;
 }
-.mobile-menu.open{display:grid;gap:15px}
+.mobile-menu.open{display:grid;gap:10px}
 .mobile-menu a{
  padding:12px;
  border-radius:9px;
- background:#ffffff08;
+ color:#d5d0e7;
 }
+.mobile-menu a:hover{background:#ffffff0b}
 .close-menu{
  position:absolute;
- right:20px;
- top:15px;
- border:0;
- background:transparent;
- color:white;
- font-size:24px;
+ right:20px;top:15px;
+ background:none;border:0;
+ color:white;font-size:25px;
 }
 
 /* GENERAL */
-section{padding:90px 0;scroll-margin-top:90px}
+section{padding:95px 0;scroll-margin-top:85px}
+.eyebrow{
+ color:var(--purple2);
+ font-size:11px;
+ font-weight:750;
+ letter-spacing:3px;
+ text-transform:uppercase;
+ margin-bottom:16px;
+}
 .section-title{
- font-size:clamp(29px,5vw,43px);
- margin-bottom:14px;
+ font-size:clamp(29px,4vw,43px);
+ letter-spacing:-1.3px;
  line-height:1.2;
+ margin-bottom:17px;
 }
 .section-desc{
  color:var(--muted);
- max-width:750px;
- margin-bottom:35px;
+ max-width:720px;
+ font-size:15px;
 }
 .gradient{
- background:linear-gradient(90deg,#55a5ff,#ae7aff);
- -webkit-background-clip:text;
- background-clip:text;
+ background:linear-gradient(100deg,#a88aff,#6d9cff);
  color:transparent;
-}
-.card{
- background:linear-gradient(145deg,#18234bba,#10142dbb);
- border:1px solid #829aff20;
- border-radius:19px;
- padding:27px;
- transition:.25s;
-}
-.card:hover{
- transform:translateY(-5px);
- border-color:#7599ff88;
- box-shadow:0 15px 40px #244caa22;
+ background-clip:text;
+ -webkit-background-clip:text;
 }
 .grid{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
- gap:20px;
+ gap:17px;
 }
+.card{
+ padding:26px;
+ background:linear-gradient(145deg,#17132a,#100e1e);
+ border:1px solid var(--line);
+ border-radius:var(--radius);
+ transition:border-color .25s,transform .25s,background .25s;
+}
+.card:hover{
+ transform:translateY(-4px);
+ border-color:#a17bff55;
+ background:linear-gradient(145deg,#1d1735,#110f21);
+}
+.card h3{font-size:19px;margin-bottom:9px}
+.card p{font-size:14px;color:var(--muted)}
 .card-icon{
- font-size:34px;
- margin-bottom:14px;
+ width:48px;height:48px;
+ display:grid;place-items:center;
+ border-radius:13px;
+ background:#9865ff18;
+ border:1px solid #9865ff30;
+ color:#c4a8ff;
+ font-size:23px;
+ margin-bottom:20px;
 }
-.card h3{font-size:21px;margin-bottom:12px}
-.card p{color:var(--muted);font-size:14px}
-.tag{
- display:inline-block;
- margin-top:18px;
- padding:6px 12px;
- border-radius:20px;
- background:#4269d52c;
- color:#9bbcff;
- font-size:12px;
+.status{
+ display:inline-flex;
+ align-items:center;
+ gap:7px;
+ font-size:11px;
+ color:#c2b4e9;
+ background:#9865ff15;
+ border:1px solid #9865ff2c;
+ border-radius:30px;
+ padding:5px 10px;
+ margin-top:19px;
 }
+.status:before{
+ content:"";
+ width:6px;height:6px;
+ border-radius:50%;
+ background:var(--purple2);
+}
+.status.green{color:var(--green);background:#69b99a12;border-color:#69b99a30}
+.status.green:before{background:#83d7ae}
+.text-link{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ margin-top:22px;
+ color:#bba2ff;
+ font-size:13px;
+ font-weight:650;
+}
+.text-link:hover{color:white}
 
 /* HERO */
 .hero{
- min-height:650px;
+ min-height:680px;
  display:flex;
  align-items:center;
- padding:95px 0;
+ position:relative;
+ padding:110px 0 90px;
 }
-.hero-content{max-width:850px}
-.eyebrow{
- color:#8cb3ff;
- letter-spacing:4px;
- font-size:12px;
- font-weight:bold;
- margin-bottom:23px;
+.hero-content{max-width:780px}
+.hero-label{
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ padding:8px 13px;
+ border:1px solid var(--line);
+ border-radius:30px;
+ color:#c5b8e9;
+ background:#ffffff05;
+ font-size:11px;
+ letter-spacing:1.5px;
+ margin-bottom:30px;
+}
+.hero-label:before{
+ content:"";
+ width:7px;height:7px;
+ background:#a77aff;
+ border-radius:50%;
+ box-shadow:0 0 12px #a77aff;
 }
 .hero h1{
- font-size:clamp(48px,8vw,90px);
- line-height:1.08;
- letter-spacing:-3px;
+ font-size:clamp(58px,10vw,108px);
+ line-height:1;
+ letter-spacing:-5px;
+ font-weight:850;
  margin-bottom:25px;
 }
 .hero p{
- color:#b6bedc;
+ color:#b9b3ce;
+ max-width:650px;
  font-size:18px;
- max-width:680px;
- margin-bottom:32px;
+ margin-bottom:35px;
 }
-.buttons{display:flex;flex-wrap:wrap;gap:13px}
+.buttons{display:flex;flex-wrap:wrap;gap:12px}
 .btn{
  display:inline-flex;
  justify-content:center;
  align-items:center;
- border:1px solid #698cff66;
- padding:13px 23px;
- border-radius:11px;
+ padding:13px 22px;
+ border-radius:10px;
+ font-size:13px;
+ font-weight:700;
+ border:1px solid #a68aff45;
+ background:linear-gradient(110deg,#7046ce,#526bd4);
  color:white;
- background:linear-gradient(110deg,#286de5,#7545cf);
- font-weight:bold;
+ transition:.2s;
 }
-.btn.secondary{background:#ffffff0b}
-.hero-decoration{
- position:absolute;
- right:7%;
- top:190px;
- width:180px;
- height:180px;
- border:1px solid #739bff55;
- border-radius:50%;
- box-shadow:0 0 60px #516dff44,inset 0 0 60px #516dff22;
+.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.btn.secondary{background:#ffffff08;border-color:#ffffff20}
+.hero-bottom{
+ display:flex;
+ gap:35px;
+ flex-wrap:wrap;
+ margin-top:75px;
+ padding-top:25px;
+ border-top:1px solid var(--line);
 }
-.hero-decoration:before{
- content:"";
- position:absolute;
- inset:22px;
- border:1px solid #a17aff88;
- border-radius:50%;
-}
-.hero-decoration:after{
- content:"✦";
- position:absolute;
- inset:0;
- display:grid;
- place-items:center;
- font-size:80px;
- color:#94baff;
- text-shadow:0 0 35px #548dff;
-}
+.hero-info strong{display:block;font-size:19px;color:#e9e1ff}
+.hero-info span{font-size:12px;color:var(--muted)}
 
-/* STATS */
-.stats{
+/* ABOUT */
+.about-layout{
  display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:18px;
- margin-top:55px;
-}
-.stat{
- padding:23px;
- background:#ffffff08;
- border:1px solid #ffffff13;
- border-radius:15px;
-}
-.stat strong{font-size:30px;display:block;color:#8eb3ff}
-.stat span{font-size:13px;color:var(--muted)}
-
-/* LARGE FEATURE */
-.feature{
- display:grid;
- grid-template-columns:1.1fr .9fr;
- gap:30px;
+ grid-template-columns:1.15fr .85fr;
+ gap:55px;
  align-items:center;
 }
-.feature-art{
+.about-visual{
  min-height:330px;
- border-radius:24px;
- border:1px solid #718bff33;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:22px;
+ border:1px solid var(--line);
  background:
- radial-gradient(circle at 50% 50%,#7b62ff55,transparent 42%),
- linear-gradient(135deg,#162d63,#171033);
- display:grid;
- place-items:center;
- font-size:110px;
+ radial-gradient(circle at center,#7a4fd744,transparent 46%),
+ linear-gradient(140deg,#17132d,#0e1022);
+}
+.about-visual:before,.about-visual:after{
+ content:"";
+ position:absolute;
+ width:220px;height:220px;
+ border:1px solid #a17bff35;
+ border-radius:50%;
+}
+.about-visual:after{width:290px;height:290px;border-color:#638dff20}
+.visual-star{
+ font-size:100px;
+ color:#bda4ff;
+ text-shadow:0 0 50px #9865ff;
+ z-index:1;
+}
+.about-points{display:grid;gap:17px;margin-top:27px}
+.about-point{
+ display:flex;gap:13px;
+ align-items:flex-start;
+ color:#c7c1d9;
+ font-size:14px;
+}
+.point-mark{
+ color:var(--purple2);
+ font-size:18px;
 }
 
-/* NEWS */
-.news-date{font-size:12px;color:#91aaff;margin-bottom:10px}
-.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+/* STRUCTURE */
+.structure-intro{margin-bottom:32px}
+.structure-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.structure-card{min-height:220px}
+.structure-card .number{
+ color:#9b7de2;
+ font-size:11px;
+ letter-spacing:2px;
+ margin-bottom:18px;
+}
+.structure-card h3{font-size:20px}
+.structure-card p{margin-top:8px}
+.structure-card.main{
+ border-color:#9168e74d;
+ background:linear-gradient(145deg,#21183a,#121025);
+}
+.structure-card.main .number{color:#c3a6ff}
+
+/* PRODUCTS */
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product-card{padding:0;overflow:hidden}
+.product-top{
+ padding:28px 28px 20px;
+ min-height:180px;
+ position:relative;
+ background:
+ radial-gradient(circle at 80% 30%,#8963e933,transparent 45%),
+ linear-gradient(140deg,#1a1730,#111023);
+ border-bottom:1px solid var(--line);
+}
+.product-top.game{
+ background:
+ radial-gradient(circle at 80% 30%,#477ce633,transparent 45%),
+ linear-gradient(140deg,#121c37,#111023);
+}
+.product-symbol{
+ font-size:36px;
+ margin-bottom:17px;
+}
+.product-top h3{font-size:26px;letter-spacing:-.6px}
+.product-top small{
+ color:#aaa2c3;
+ font-size:11px;
+ letter-spacing:1.5px;
+}
+.product-body{padding:25px 28px 28px}
+.product-body p{color:var(--muted);font-size:14px}
+.product-details{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:18px;
+}
+.product-details span{
+ border:1px solid var(--line);
+ border-radius:7px;
+ padding:5px 9px;
+ font-size:11px;
+ color:#bcb5d1;
+}
+.product-link{
+ display:inline-flex;
+ margin-top:22px;
+ color:#b99aff;
+ font-size:13px;
+ font-weight:700;
+}
+.product-link:hover{color:white}
+
+/* DEVELOPMENT */
+.timeline{
+ margin-top:35px;
+ border-left:1px solid #926bd755;
+ padding-left:28px;
+ display:grid;
+ gap:28px;
+}
+.timeline-item{position:relative}
+.timeline-item:before{
+ content:"";
+ position:absolute;
+ left:-34px;top:8px;
+ width:11px;height:11px;
+ border-radius:50%;
+ background:#a27aff;
+ box-shadow:0 0 15px #9865ff80;
+}
+.timeline-date{
+ color:#a98ae9;
+ font-size:11px;
+ letter-spacing:1px;
+ margin-bottom:5px;
+}
+.timeline-item h3{font-size:17px;margin-bottom:5px}
+.timeline-item p{font-size:14px;color:var(--muted);max-width:680px}
+
+/* FUTURE */
+.future-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.future-card{min-height:190px}
+.future-card h3{font-size:18px}
+
+/* CHARITY */
+.charity-box{
+ padding:50px;
+ border:1px solid #8e73d735;
+ border-radius:22px;
+ background:
+ radial-gradient(ellipse at 85% 20%,#7451bb24,transparent 40%),
+ linear-gradient(120deg,#17142a,#101020);
+}
+.charity-box p{color:var(--muted);max-width:760px;font-size:15px}
+.charity-note{
+ margin-top:22px;
+ color:#b6a4e0;
+ font-size:12px;
+}
 
 /* CONTACT */
 .contact-box{
- background:linear-gradient(110deg,#1c3470,#30205a);
- padding:45px;
- border-radius:23px;
- border:1px solid #ffffff22;
+ padding:48px;
+ border-radius:22px;
+ border:1px solid var(--line);
+ background:linear-gradient(120deg,#19152c,#111124);
 }
+.contact-box p{color:var(--muted);max-width:600px}
+.contact-note{
+ margin-top:20px;
+ color:#a99bc7;
+ font-size:12px;
+}
+
+/* FOOTER */
 footer{
+ border-top:1px solid var(--line);
  padding:35px 0;
- border-top:1px solid #ffffff15;
- color:#929bbd;
- font-size:13px;
 }
 .footer-inner{
  display:flex;
+ align-items:center;
  justify-content:space-between;
  flex-wrap:wrap;
  gap:20px;
 }
-
-/* ANIMATIONS */
-@keyframes appear{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
-section{animation:appear .5s ease both}
+.footer-brand{font-size:16px;font-weight:800;letter-spacing:2px}
+.footer-brand span{color:var(--purple2)}
+.footer-copy{font-size:12px;color:#89839f}
+.footer-motto{font-size:12px;color:#a89cbe}
 
 /* RTL */
-body.rtl{direction:rtl}
-body.rtl .nav{direction:rtl}
-body.rtl .brand{letter-spacing:1px}
-body.rtl .mobile-menu{direction:rtl}
-body.rtl .close-menu{right:auto;left:20px}
+html[dir="rtl"] body{text-align:right}
+html[dir="rtl"] .timeline{
+ border-left:0;border-right:1px solid #926bd755;
+ padding-left:0;padding-right:28px;
+}
+html[dir="rtl"] .timeline-item:before{left:auto;right:-34px}
+html[dir="rtl"] .hero-bottom{direction:rtl}
 
-/* MOBILE */
+/* RESPONSIVE */
 @media(max-width:900px){
  .navlinks{display:none}
  .menu-btn{display:block}
- .hero-decoration{opacity:.2;right:-65px}
- .grid,.news-grid{grid-template-columns:repeat(2,1fr)}
- .feature{grid-template-columns:1fr}
+ .about-layout{grid-template-columns:1fr}
+ .about-visual{min-height:250px}
+ .structure-grid,.future-grid{grid-template-columns:repeat(2,1fr)}
+ .hero{min-height:610px}
 }
 @media(max-width:600px){
- section{padding:65px 0}
- .nav{min-height:70px}
- .brand{font-size:18px}
- .logo{width:36px;height:36px}
- .mobile-menu{top:70px}
- .grid,.news-grid{grid-template-columns:1fr}
- .stats{grid-template-columns:1fr}
- .hero{min-height:550px;padding:70px 0}
- .hero h1{letter-spacing:-2px}
+ section{padding:68px 0}
+ .nav{min-height:68px}
+ .brand{font-size:17px}
+ .logo{width:34px;height:34px}
+ .mobile-menu{top:68px}
+ .hero{min-height:590px;padding:85px 0 65px}
+ .hero h1{font-size:59px;letter-spacing:-3px}
  .hero p{font-size:16px}
- .contact-box{padding:25px}
- .feature-art{min-height:230px}
+ .hero-bottom{gap:20px;margin-top:50px}
+ .grid,.structure-grid,.product-grid,.future-grid{grid-template-columns:1fr}
+ .card{padding:22px}
+ .product-top{padding:23px}
+ .product-body{padding:22px}
+ .charity-box,.contact-box{padding:27px}
+ .footer-inner{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  scroll-behavior:auto!important;
+  transition:none!important;
+  animation:none!important;
+ }
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="container nav">
   <a href="#home" class="brand">
    <svg class="logo" viewBox="0 0 100 100" fill="none" aria-label="AURA STAR">
     <path d="M50 5 L62 38 L95 50 L62 62 L50 95 L38 62 L5 50 L38 38 Z"
-     fill="url(#g)" stroke="#a8caff" stroke-width="2"/>
-    <path d="M50 24 L58 44 L78 50 L58 56 L50 76 L42 56 L22 50 L42 44 Z"
-     fill="#101b45"/>
+     fill="url(#logoGradient)" stroke="#bca3ff" stroke-width="2"/>
+    <path d="M50 24 L58 44 L78 50 L58 56 L50 76 L42 56 L22 50 L42 44 Z" fill="#17112d"/>
     <circle cx="50" cy="50" r="5" fill="white"/>
     <defs>
-     <linearGradient id="g" x1="5" y1="5" x2="95" y2="95">
-      <stop stop-color="#55b4ff"/>
-      <stop offset="1" stop-color="#9856ff"/>
+     <linearGradient id="logoGradient" x1="5" y1="5" x2="95" y2="95">
+      <stop stop-color="#6e9cff"/>
+      <stop offset="1" stop-color="#a15cff"/>
      </linearGradient>
     </defs>
    </svg>
    AURA <span>STAR</span>
   </a>
 
-  <nav class="navlinks" id="desktopNav">
+  <nav class="navlinks">
    <a href="#home" data-t="navHome"></a>
    <a href="#about" data-t="navAbout"></a>
-   <a href="#news" data-t="navNews"></a>
-   <a href="#games" data-t="navGames"></a>
-   <a href="#charity" data-t="navCharity"></a>
+   <a href="#structure" data-t="navStructure"></a>
+   <a href="#products" data-t="navProducts"></a>
+   <a href="#progress" data-t="navProgress"></a>
    <a href="#contact" data-t="navContact"></a>
   </nav>
 
@@ -385,7 +561,7 @@ body.rtl .close-menu{right:auto;left:20px}
     <option value="pt">Português</option>
     <option value="it">Italiano</option>
    </select>
-   <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+   <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
  </div>
 </header>
@@ -394,455 +570,798 @@ body.rtl .close-menu{right:auto;left:20px}
  <button class="close-menu" id="closeMenu" aria-label="Close">×</button>
  <a href="#home" data-t="navHome"></a>
  <a href="#about" data-t="navAbout"></a>
- <a href="#news" data-t="navNews"></a>
- <a href="#games" data-t="navGames"></a>
- <a href="#charity" data-t="navCharity"></a>
+ <a href="#structure" data-t="navStructure"></a>
+ <a href="#products" data-t="navProducts"></a>
+ <a href="#progress" data-t="navProgress"></a>
  <a href="#contact" data-t="navContact"></a>
 </div>
 
 <main>
+
+<!-- HERO -->
 <section class="hero" id="home">
  <div class="container hero-content">
-  <div class="eyebrow" data-t="eyebrow"></div>
+  <div class="hero-label" data-t="heroLabel"></div>
   <h1>AURA <span class="gradient">STAR</span></h1>
   <p data-t="heroText"></p>
   <div class="buttons">
-   <a href="#about" class="btn" data-t="explore"></a>
-   <a href="#games" class="btn secondary" data-t="discoverGames"></a>
+   <a href="#products" class="btn" data-t="heroButton"></a>
+   <a href="#about" class="btn secondary" data-t="heroButton2"></a>
   </div>
 
-  <div class="stats">
-   <div class="stat">
-    <strong>∞</strong>
-    <span data-t="stat1"></span>
-   </div>
-   <div class="stat">
-    <strong>01</strong>
-    <span data-t="stat2"></span>
-   </div>
-   <div class="stat">
+  <div class="hero-bottom">
+   <div class="hero-info">
     <strong>2026</strong>
-    <span data-t="stat3"></span>
+    <span data-t="heroInfo1"></span>
+   </div>
+   <div class="hero-info">
+    <strong>Astrakhan</strong>
+    <span data-t="heroInfo2"></span>
+   </div>
+   <div class="hero-info">
+    <strong>Digital</strong>
+    <span data-t="heroInfo3"></span>
    </div>
   </div>
  </div>
- <div class="hero-decoration"></div>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
- <div class="container">
-  <div class="feature">
-   <div>
-    <div class="eyebrow" data-t="aboutEyebrow"></div>
-    <h2 class="section-title" data-t="aboutTitle"></h2>
-    <p class="section-desc" data-t="aboutText"></p>
-    <p class="section-desc" data-t="aboutText2"></p>
+ <div class="container about-layout">
+  <div>
+   <div class="eyebrow" data-t="aboutEyebrow"></div>
+   <h2 class="section-title" data-t="aboutTitle"></h2>
+   <p class="section-desc" data-t="aboutText"></p>
+   <div class="about-points">
+    <div class="about-point">
+     <span class="point-mark">✦</span>
+     <span data-t="aboutPoint1"></span>
+    </div>
+    <div class="about-point">
+     <span class="point-mark">✦</span>
+     <span data-t="aboutPoint2"></span>
+    </div>
+    <div class="about-point">
+     <span class="point-mark">✦</span>
+     <span data-t="aboutPoint3"></span>
+    </div>
    </div>
-   <div class="feature-art">✦</div>
+  </div>
+  <div class="about-visual">
+   <div class="visual-star">✦</div>
   </div>
  </div>
 </section>
 
-<section id="news">
+<!-- STRUCTURE -->
+<section id="structure">
  <div class="container">
-  <div class="eyebrow" data-t="newsEyebrow"></div>
-  <h2 class="section-title" data-t="newsTitle"></h2>
-  <p class="section-desc" data-t="newsDesc"></p>
-  <div class="news-grid">
-   <article class="card">
-    <div class="news-date" data-t="newsLabel"></div>
-    <h3 data-t="news1Title"></h3>
-    <p data-t="news1Text"></p>
-    <span class="tag" data-t="newsTag"></span>
+  <div class="eyebrow" data-t="structureEyebrow"></div>
+  <h2 class="section-title" data-t="structureTitle"></h2>
+  <p class="section-desc structure-intro" data-t="structureDesc"></p>
+
+  <div class="grid structure-grid">
+   <article class="card structure-card main">
+    <div class="number">01 / ECOSYSTEM</div>
+    <h3>AURA STAR</h3>
+    <p data-t="structureMain"></p>
+    <span class="status green" data-t="structureMainStatus"></span>
    </article>
-   <article class="card">
-    <div class="news-date" data-t="newsLabel"></div>
-    <h3 data-t="news2Title"></h3>
-    <p data-t="news2Text"></p>
-    <span class="tag" data-t="newsTag"></span>
+
+   <article class="card structure-card">
+    <div class="number">02 / TECHNOLOGY</div>
+    <h3>AURA AI</h3>
+    <p data-t="structureAI"></p>
+    <span class="status" data-t="inDevelopment"></span>
    </article>
-   <article class="card">
-    <div class="news-date" data-t="newsLabel"></div>
-    <h3 data-t="news3Title"></h3>
-    <p data-t="news3Text"></p>
-    <span class="tag" data-t="newsTag"></span>
+
+   <article class="card structure-card">
+    <div class="number">03 / GAMING</div>
+    <h3>AURA GAME</h3>
+    <p data-t="structureGame"></p>
+    <span class="status" data-t="inDevelopment"></span>
+   </article>
+
+   <article class="card structure-card">
+    <div class="number">04 / COMMUNITY</div>
+    <h3>AURA SOCIAL</h3>
+    <p data-t="structureSocial"></p>
+    <span class="status" data-t="conceptStage"></span>
+   </article>
+
+   <article class="card structure-card">
+    <div class="number">05 / SOFTWARE</div>
+    <h3>Aura OS</h3>
+    <p data-t="structureOS"></p>
+    <span class="status" data-t="conceptStage"></span>
+   </article>
+
+   <article class="card structure-card">
+    <div class="number">06 / SOCIAL IMPACT</div>
+    <h3>AURA HUMANITARY</h3>
+    <p data-t="structureHumanity"></p>
+    <span class="status" data-t="conceptStage"></span>
    </article>
   </div>
  </div>
 </section>
 
-<section id="games">
+<!-- PRODUCTS -->
+<section id="products">
  <div class="container">
-  <div class="eyebrow" data-t="gamesEyebrow"></div>
-  <h2 class="section-title" data-t="gamesTitle"></h2>
-  <p class="section-desc" data-t="gamesDesc"></p>
-  <div class="grid">
-   <article class="card">
-    <div class="card-icon">🎮</div>
-    <h3 data-t="game1Title"></h3>
-    <p data-t="game1Text"></p>
-    <span class="tag" data-t="comingSoon"></span>
+  <div class="eyebrow" data-t="productsEyebrow"></div>
+  <h2 class="section-title" data-t="productsTitle"></h2>
+  <p class="section-desc" data-t="productsDesc"></p>
+
+  <div class="grid product-grid" style="margin-top:34px">
+
+   <article class="card product-card">
+    <div class="product-top">
+     <div class="product-symbol">✧</div>
+     <small>AURA STAR / TECHNOLOGY</small>
+     <h3>AURA AI</h3>
+    </div>
+    <div class="product-body">
+     <p data-t="auraAIText"></p>
+     <div class="product-details">
+      <span>Android</span>
+      <span>Kotlin</span>
+      <span>AI</span>
+     </div>
+     <span class="status" data-t="inDevelopment"></span>
+    </div>
    </article>
-   <article class="card">
-    <div class="card-icon">🌌</div>
-    <h3 data-t="game2Title"></h3>
-    <p data-t="game2Text"></p>
-    <span class="tag" data-t="comingSoon"></span>
+
+   <article class="card product-card">
+    <div class="product-top game">
+     <div class="product-symbol">◈</div>
+     <small>AURA GAME / GAME PROJECT</small>
+     <h3>MED DEX 4</h3>
+    </div>
+    <div class="product-body">
+     <p data-t="medDexText"></p>
+     <div class="product-details">
+      <span>2D Platformer</span>
+      <span>30 Levels</span>
+      <span>Android</span>
+     </div>
+     <span class="status green" data-t="publishedPage"></span>
+     <br>
+     <a class="product-link" href="https://islam770.itch.io/mad-dex-4"
+       target="_blank" rel="noopener noreferrer" data-t="itchLink">
+     </a>
+    </div>
    </article>
-   <article class="card">
-    <div class="card-icon">🚀</div>
-    <h3 data-t="game3Title"></h3>
-    <p data-t="game3Text"></p>
-    <span class="tag" data-t="comingSoon"></span>
+
+  </div>
+ </div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress">
+ <div class="container">
+  <div class="eyebrow" data-t="progressEyebrow"></div>
+  <h2 class="section-title" data-t="progressTitle"></h2>
+  <p class="section-desc" data-t="progressDesc"></p>
+
+  <div class="timeline">
+   <article class="timeline-item">
+    <div class="timeline-date">11.12.2026</div>
+    <h3 data-t="milestone1Title"></h3>
+    <p data-t="milestone1Text"></p>
+   </article>
+
+   <article class="timeline-item">
+    <div class="timeline-date">2026</div>
+    <h3 data-t="milestone2Title"></h3>
+    <p data-t="milestone2Text"></p>
+   </article>
+
+   <article class="timeline-item">
+    <div class="timeline-date">2026</div>
+    <h3 data-t="milestone3Title"></h3>
+    <p data-t="milestone3Text"></p>
+   </article>
+
+   <article class="timeline-item">
+    <div class="timeline-date" data-t="ongoing"></div>
+    <h3 data-t="milestone4Title"></h3>
+    <p data-t="milestone4Text"></p>
    </article>
   </div>
  </div>
 </section>
 
+<!-- FUTURE DIRECTIONS -->
+<section id="future">
+ <div class="container">
+  <div class="eyebrow" data-t="futureEyebrow"></div>
+  <h2 class="section-title" data-t="futureTitle"></h2>
+  <p class="section-desc" data-t="futureDesc"></p>
+
+  <div class="grid future-grid" style="margin-top:30px">
+   <article class="card future-card">
+    <div class="card-icon">⌘</div>
+    <h3>AURA BROWSER</h3>
+    <p data-t="futureBrowser"></p>
+    <span class="status" data-t="conceptStage"></span>
+   </article>
+   <article class="card future-card">
+    <div class="card-icon">▦</div>
+    <h3>AURA STORE</h3>
+    <p data-t="futureStore"></p>
+    <span class="status" data-t="conceptStage"></span>
+   </article>
+   <article class="card future-card">
+    <div class="card-icon">✧</div>
+    <h3>AURA HUMANITARY</h3>
+    <p data-t="futureHumanity"></p>
+    <span class="status" data-t="conceptStage"></span>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- CHARITY -->
 <section id="charity">
  <div class="container">
-  <div class="feature">
-   <div class="feature-art">💙</div>
-   <div>
-    <div class="eyebrow" data-t="charityEyebrow"></div>
-    <h2 class="section-title" data-t="charityTitle"></h2>
-    <p class="section-desc" data-t="charityText"></p>
-    <p class="section-desc" data-t="charityText2"></p>
-   </div>
+  <div class="charity-box">
+   <div class="eyebrow" data-t="charityEyebrow"></div>
+   <h2 class="section-title" data-t="charityTitle"></h2>
+   <p data-t="charityText"></p>
+   <div class="charity-note" data-t="charityNote"></div>
   </div>
  </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
  <div class="container">
   <div class="contact-box">
    <div class="eyebrow" data-t="contactEyebrow"></div>
    <h2 class="section-title" data-t="contactTitle"></h2>
-   <p class="section-desc" data-t="contactText"></p>
-   <a href="mailto:contact@aurastar.example" class="btn" data-t="contactButton"></a>
+   <p data-t="contactText"></p>
+   <div class="contact-note" data-t="contactNote"></div>
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
  <div class="container footer-inner">
-  <div>© 2026 AURA STAR</div>
-  <div data-t="footerText"></div>
-  <div>Beyond the Future ✦</div>
+  <div class="footer-brand">AURA <span>STAR</span></div>
+  <div class="footer-copy">© 2026 AURA STAR. <span data-t="rights"></span></div>
+  <div class="footer-motto">BEYOND THE FUTURE ✦</div>
  </div>
 </footer>
 
 <script>
-const translations = {
+const translations={
 ru:{
- navHome:"Главная",navAbout:"О компании",navNews:"Новости",
- navGames:"Игры",navCharity:"Благотворительность",navContact:"Контакты",
- eyebrow:"НОВОЕ ПОКОЛЕНИЕ ЦИФРОВЫХ ИДЕЙ",
- heroText:"AURA STAR — пространство технологий, творчества, игр и новых возможностей. Мы создаём проекты, которые открывают двери в будущее.",
- explore:"О компании",discoverGames:"Наши игры",
- stat1:"Безграничные возможности",stat2:"Новая глава",stat3:"Год основания проекта",
- aboutEyebrow:"НАША ИДЕЯ",aboutTitle:"Больше, чем просто компания",
- aboutText:"AURA STAR — развивающийся цифровой проект, объединяющий технологии, разработку игр, творчество и инновационные идеи. Наша цель — создать собственную экосистему продуктов и сервисов.",
- aboutText2:"Мы хотим развивать разные направления: от цифровых развлечений до полезных инициатив. Каждый новый проект становится частью большой истории AURA STAR.",
- newsEyebrow:"БУДЬ В КУРСЕ",newsTitle:"Новости и события",
- newsDesc:"Следи за развитием AURA STAR. Здесь будут появляться обновления, объявления и информация о новых проектах.",
- newsLabel:"НОВОСТИ ПРОЕКТА",news1Title:"Развитие AURA STAR",
- news1Text:"Мы работаем над расширением проекта, его дизайном и будущими возможностями.",
- news2Title:"Новые игровые идеи",
- news2Text:"В разработке находятся концепции будущих игр и цифровых развлечений.",
- news3Title:"Новые направления",
- news3Text:"Мы планируем развивать новые сервисы, инструменты и творческие проекты.",
- newsTag:"Обновление",
- gamesEyebrow:"МИР РАЗВЛЕЧЕНИЙ",gamesTitle:"Игры AURA STAR",
- gamesDesc:"Игровое направление станет важной частью нашей экосистемы. Здесь будут представлены собственные игровые проекты.",
- game1Title:"AURA Universe",game1Text:"Исследуй необычные миры, открывай новые места и создавай собственную историю.",
- game2Title:"Star Legends",game2Text:"Погрузись в фантастическую вселенную, полную приключений и загадок.",
- game3Title:"AURA Racing",game3Text:"Соревнуйся, открывай новые трассы и проверяй свои навыки.",
- comingSoon:"Скоро",
- charityEyebrow:"ДЕЛАЕМ МИР ЛУЧШЕ",charityTitle:"Благотворительность",
- charityText:"AURA STAR хочет поддерживать добрые инициативы и проекты, которые помогают людям и делают общество лучше.",
- charityText2:"В будущем здесь появится информация о благотворительных программах, партнёрствах и возможностях участия. Все инициативы будут публиковаться с прозрачным описанием.",
- contactEyebrow:"СВЯЖИСЬ С НАМИ",contactTitle:"Давай создавать будущее вместе",
- contactText:"Есть идея, предложение или вопрос? Мы будем рады обратной связи.",
- contactButton:"Написать нам",footerText:"Создаём будущее вместе."
+ navHome:"Главная",navAbout:"О компании",navStructure:"Структура",navProducts:"Продукты",navProgress:"Достижения",navContact:"Контакты",
+ heroLabel:"НЕЗАВИСИМАЯ ЦИФРОВАЯ ЭКОСИСТЕМА",
+ heroText:"Создаём собственную экосистему цифровых продуктов — от искусственного интеллекта до интерактивных игр и программных решений.",
+ heroButton:"Наши продукты",heroButton2:"О компании",
+ heroInfo1:"Год основания",heroInfo2:"Место основания",heroInfo3:"Сфера деятельности",
+ aboutEyebrow:"О КОМПАНИИ",aboutTitle:"Идеи превращаются в продукты.",
+ aboutText:"AURA STAR — развивающаяся независимая цифровая экосистема, объединяющая технологии, программную разработку, игровые проекты и социальные инициативы. Мы создаём собственные продукты и последовательно развиваем каждое направление.",
+ aboutPoint1:"Собственная разработка программного обеспечения и цифровых продуктов.",
+ aboutPoint2:"Развитие игровых проектов и интерактивных решений.",
+ aboutPoint3:"Формирование единой экосистемы под брендом AURA STAR.",
+ structureEyebrow:"НАПРАВЛЕНИЯ",structureTitle:"Единая экосистема. Разные возможности.",
+ structureDesc:"AURA STAR объединяет несколько направлений. У каждого своя задача, но все они являются частями одной экосистемы.",
+ structureMain:"Главный бренд и экосистема, объединяющая все направления и продукты.",
+ structureMainStatus:"Основной проект",
+ structureAI:"Технологическое направление, занимающееся созданием интеллектуальных цифровых инструментов.",
+ structureGame:"Игровое направление AURA STAR. В его рамках разрабатываются игровые проекты, включая MED DEX 4.",
+ structureSocial:"Концепция социального цифрового пространства и коммуникационных инструментов.",
+ structureOS:"Концепция программной платформы и собственной операционной среды.",
+ structureHumanity:"Гуманитарное направление, ориентированное на будущие социальные инициативы.",
+ inDevelopment:"В разработке",conceptStage:"Концепция",
+ productsEyebrow:"НАШИ ПРОДУКТЫ",productsTitle:"То, что мы создаём.",
+ productsDesc:"Вместо вымышленных анонсов — реальные разработки и проекты, над которыми ведётся работа.",
+ auraAIText:"Android-приложение с искусственным интеллектом. В проекте реализуются диалоговый интерфейс, обработка изображений, форматирование ответов и дополнительные инструменты.",
+ medDexText:"Самостоятельная 2D-платформенная игра, созданная в рамках направления AURA GAME. Проект включает 30 уровней и опубликован на itch.io.",
+ publishedPage:"Страница игры опубликована",
+ itchLink:"Открыть страницу MED DEX 4 ↗",
+ progressEyebrow:"ПУТЬ ПРОЕКТА",progressTitle:"От идеи к разработке.",
+ progressDesc:"Ключевые этапы, которые уже стали частью истории AURA STAR.",
+ milestone1Title:"Основание AURA STAR",
+ milestone1Text:"11 декабря 2026 года в Астрахани основан проект AURA STAR — начало формирования собственной цифровой экосистемы.",
+ milestone2Title:"Разработка игровых проектов",
+ milestone2Text:"Создание MED DEX 4 в рамках направления AURA GAME. Формирование игрового проекта с 30 уровнями.",
+ milestone3Title:"Публикация MED DEX 4",
+ milestone3Text:"Игровой проект получил публичную страницу на itch.io, где пользователи могут ознакомиться с ним.",
+ milestone4Title:"Развитие AURA AI",
+ milestone4Text:"Продолжается работа над Android-приложением: интерфейсом, диалоговой системой, поддержкой изображений и другими функциями.",
+ ongoing:"ТЕКУЩАЯ РАБОТА",
+ futureEyebrow:"ДОЛГОСРОЧНЫЕ ИДЕИ",futureTitle:"Следующие горизонты.",
+ futureDesc:"Некоторые идеи пока находятся на концептуальной стадии. Мы не представляем их как уже запущенные сервисы.",
+ futureBrowser:"Идея собственного браузера для единой цифровой среды AURA STAR.",
+ futureStore:"Концепция платформы для цифровых продуктов и сервисов экосистемы.",
+ futureHumanity:"Развитие гуманитарных инициатив и проектов помощи людям.",
+ charityEyebrow:"СОЦИАЛЬНАЯ МИССИЯ",charityTitle:"Технологии должны приносить пользу.",
+ charityText:"AURA STAR рассматривает гуманитарную деятельность как одно из будущих направлений. В долгосрочных планах — поддержка инициатив, направленных на помощь людям и развитие благотворительных проектов.",
+ charityNote:"На данный момент этот раздел отражает планы. Мы не заявляем о проведённых сборах или реализованных благотворительных программах.",
+ contactEyebrow:"СВЯЗЬ",contactTitle:"AURA STAR — в процессе развития.",
+ contactText:"Проект открыт к будущему сотрудничеству, предложениям и конструктивной обратной связи.",
+ contactNote:"Официальные контактные каналы будут опубликованы после их подготовки.",
+ rights:"Все права защищены."
 },
 en:{
- navHome:"Home",navAbout:"About",navNews:"News",navGames:"Games",navCharity:"Charity",navContact:"Contact",
- eyebrow:"A NEW GENERATION OF DIGITAL IDEAS",
- heroText:"AURA STAR is a space for technology, creativity, games and new opportunities. We create projects that open doors to the future.",
- explore:"About us",discoverGames:"Our games",
- stat1:"Unlimited possibilities",stat2:"A new chapter",stat3:"Project launch year",
- aboutEyebrow:"OUR IDEA",aboutTitle:"More than just a company",
- aboutText:"AURA STAR is a growing digital project that brings together technology, game development, creativity and innovative ideas. Our goal is to build our own ecosystem of products and services.",
- aboutText2:"We aim to develop different areas, from digital entertainment to meaningful initiatives. Every new project becomes part of the AURA STAR story.",
- newsEyebrow:"STAY UPDATED",newsTitle:"News and events",
- newsDesc:"Follow the growth of AURA STAR. Updates, announcements and information about new projects will appear here.",
- newsLabel:"PROJECT NEWS",news1Title:"Growing AURA STAR",
- news1Text:"We are working on expanding the project, its design and future possibilities.",
- news2Title:"New gaming ideas",news2Text:"Concepts for future games and digital entertainment are in development.",
- news3Title:"New directions",news3Text:"We plan to develop new services, tools and creative projects.",
- newsTag:"Update",
- gamesEyebrow:"A WORLD OF ENTERTAINMENT",gamesTitle:"AURA STAR Games",
- gamesDesc:"Gaming will become an important part of our ecosystem. Our own game projects will be presented here.",
- game1Title:"AURA Universe",game1Text:"Explore unusual worlds, discover new places and create your own story.",
- game2Title:"Star Legends",game2Text:"Enter a fantasy universe full of adventures and mysteries.",
- game3Title:"AURA Racing",game3Text:"Compete, discover new tracks and test your skills.",
- comingSoon:"Coming soon",
- charityEyebrow:"MAKING THE WORLD BETTER",charityTitle:"Charity",
- charityText:"AURA STAR wants to support positive initiatives and projects that help people and make society better.",
- charityText2:"Information about charity programmes, partnerships and ways to participate will appear here in the future. Every initiative will be described transparently.",
- contactEyebrow:"GET IN TOUCH",contactTitle:"Let's build the future together",
- contactText:"Have an idea, suggestion or question? We would love to hear from you.",
- contactButton:"Contact us",footerText:"Building the future together."
+ navHome:"Home",navAbout:"About",navStructure:"Structure",navProducts:"Products",navProgress:"Progress",navContact:"Contact",
+ heroLabel:"INDEPENDENT DIGITAL ECOSYSTEM",
+ heroText:"Building an independent ecosystem of digital products — from artificial intelligence to interactive games and software solutions.",
+ heroButton:"Our products",heroButton2:"About us",
+ heroInfo1:"Founded",heroInfo2:"Place of origin",heroInfo3:"Field",
+ aboutEyebrow:"ABOUT",aboutTitle:"Ideas become products.",
+ aboutText:"AURA STAR is an independent digital ecosystem in development, bringing together technology, software development, gaming projects and social initiatives. We build our own products and develop each direction step by step.",
+ aboutPoint1:"Independent software and digital product development.",
+ aboutPoint2:"Gaming projects and interactive experiences.",
+ aboutPoint3:"One connected ecosystem under the AURA STAR brand.",
+ structureEyebrow:"OUR STRUCTURE",structureTitle:"One ecosystem. Different possibilities.",
+ structureDesc:"AURA STAR brings together several directions. Each has its own purpose, while remaining part of one ecosystem.",
+ structureMain:"The main brand and ecosystem connecting all directions and products.",
+ structureMainStatus:"Main project",
+ structureAI:"Technology direction focused on intelligent digital tools.",
+ structureGame:"AURA STAR's gaming direction. Its projects include MED DEX 4.",
+ structureSocial:"A concept for a social digital space and communication tools.",
+ structureOS:"A concept for a software platform and operating environment.",
+ structureHumanity:"A humanitarian direction focused on future social initiatives.",
+ inDevelopment:"In development",conceptStage:"Concept",
+ productsEyebrow:"OUR PRODUCTS",productsTitle:"What we are building.",
+ productsDesc:"Real projects and development work instead of fictional announcements.",
+ auraAIText:"An Android application powered by artificial intelligence. Development includes a chat interface, image processing, formatted responses and additional tools.",
+ medDexText:"An independent 2D platform game developed within AURA GAME. The project includes 30 levels and has a public page on itch.io.",
+ publishedPage:"Game page published",
+ itchLink:"Visit MED DEX 4 page ↗",
+ progressEyebrow:"OUR JOURNEY",progressTitle:"From idea to development.",
+ progressDesc:"Key milestones that have become part of the AURA STAR story.",
+ milestone1Title:"AURA STAR founded",
+ milestone1Text:"AURA STAR was founded in Astrakhan on 11 December 2026, marking the beginning of its digital ecosystem.",
+ milestone2Title:"Game development",
+ milestone2Text:"MED DEX 4 was created within AURA GAME, developing into a 30-level platform game.",
+ milestone3Title:"MED DEX 4 published",
+ milestone3Text:"The game received a public page on itch.io where visitors can explore the project.",
+ milestone4Title:"Developing AURA AI",
+ milestone4Text:"Work continues on the Android application, including its interface, conversation system, image support and other features.",
+ ongoing:"CURRENT WORK",
+ futureEyebrow:"LONG-TERM IDEAS",futureTitle:"Looking ahead.",
+ futureDesc:"Some ideas are still at the concept stage. They are not presented as launched services.",
+ futureBrowser:"An idea for a browser within the AURA STAR digital environment.",
+ futureStore:"A concept for a platform featuring digital products and ecosystem services.",
+ futureHumanity:"Developing humanitarian initiatives and projects to help people.",
+ charityEyebrow:"SOCIAL MISSION",charityTitle:"Technology should make a difference.",
+ charityText:"AURA STAR sees humanitarian work as a future direction. Long-term plans include supporting initiatives that help people and developing charitable projects.",
+ charityNote:"This section describes future plans. We do not claim to have completed fundraising or charity programmes.",
+ contactEyebrow:"CONTACT",contactTitle:"AURA STAR is growing.",
+ contactText:"The project is open to future collaboration, suggestions and constructive feedback.",
+ contactNote:"Official contact channels will be published when ready.",
+ rights:"All rights reserved."
 },
 zh:{
- navHome:"首页",navAbout:"关于我们",navNews:"新闻",navGames:"游戏",navCharity:"慈善",navContact:"联系方式",
- eyebrow:"新一代数字创意",
- heroText:"AURA STAR 是一个融合科技、创意、游戏与机遇的空间。我们创造开启未来大门的项目。",
- explore:"关于我们",discoverGames:"我们的游戏",
- stat1:"无限可能",stat2:"新的篇章",stat3:"项目启动年份",
- aboutEyebrow:"我们的理念",aboutTitle:"不只是一家公司",
- aboutText:"AURA STAR 是一个不断发展的数字项目，融合科技、游戏开发、创意与创新理念。我们的目标是建立自己的产品和服务生态系统。",
- aboutText2:"我们希望发展数字娱乐和有意义的社会项目。每一个新项目都是 AURA STAR 故事的一部分。",
- newsEyebrow:"最新动态",newsTitle:"新闻与活动",
- newsDesc:"关注 AURA STAR 的发展。更新、公告和新项目资讯将在这里发布。",
- newsLabel:"项目新闻",news1Title:"AURA STAR 的发展",
- news1Text:"我们正在完善项目、设计和未来功能。",
- news2Title:"新的游戏创意",news2Text:"未来游戏和数字娱乐的概念正在开发中。",
- news3Title:"新的发展方向",news3Text:"我们计划开发新的服务、工具和创意项目。",
- newsTag:"更新",
- gamesEyebrow:"娱乐世界",gamesTitle:"AURA STAR 游戏",
- gamesDesc:"游戏将成为我们生态系统的重要组成部分。这里将展示我们自己的游戏项目。",
- game1Title:"AURA Universe",game1Text:"探索不同的世界，发现新地点，创造自己的故事。",
- game2Title:"Star Legends",game2Text:"进入充满冒险和谜题的幻想宇宙。",
- game3Title:"AURA Racing",game3Text:"参与比赛，探索新赛道，测试你的技能。",
- comingSoon:"即将推出",
- charityEyebrow:"让世界更美好",charityTitle:"慈善事业",
- charityText:"AURA STAR 希望支持帮助他人、改善社会的积极倡议和项目。",
- charityText2:"未来这里将介绍慈善计划、合作伙伴关系和参与方式。每项活动都将透明地介绍。",
- contactEyebrow:"联系我们",contactTitle:"一起创造未来",
- contactText:"有想法、建议或问题吗？欢迎与我们联系。",
- contactButton:"联系我们",footerText:"共同创造未来。"
+ navHome:"首页",navAbout:"关于",navStructure:"架构",navProducts:"产品",navProgress:"进展",navContact:"联系",
+ heroLabel:"独立数字生态系统",
+ heroText:"打造独立的数字产品生态系统，涵盖人工智能、互动游戏和软件解决方案。",
+ heroButton:"我们的产品",heroButton2:"关于我们",
+ heroInfo1:"成立年份",heroInfo2:"创立地点",heroInfo3:"领域",
+ aboutEyebrow:"关于我们",aboutTitle:"让创意成为产品。",
+ aboutText:"AURA STAR 是一个正在发展的独立数字生态系统，融合技术、软件开发、游戏项目和社会倡议。我们开发自己的产品，并逐步推进各个方向。",
+ aboutPoint1:"自主开发软件和数字产品。",
+ aboutPoint2:"发展游戏项目和互动体验。",
+ aboutPoint3:"在 AURA STAR 品牌下建立统一生态系统。",
+ structureEyebrow:"组织架构",structureTitle:"一个生态系统，多种可能。",
+ structureDesc:"AURA STAR 包含多个发展方向，每个方向都有自己的目标。",
+ structureMain:"连接所有方向和产品的主要品牌与生态系统。",
+ structureMainStatus:"核心项目",
+ structureAI:"专注于智能数字工具的技术方向。",
+ structureGame:"AURA STAR 的游戏方向，包括 MED DEX 4。",
+ structureSocial:"社交数字空间和通信工具的概念。",
+ structureOS:"软件平台和操作环境的概念。",
+ structureHumanity:"专注于未来社会倡议的人道主义方向。",
+ inDevelopment:"开发中",conceptStage:"概念阶段",
+ productsEyebrow:"我们的产品",productsTitle:"我们正在创造的产品。",
+ productsDesc:"展示真实项目，而不是虚构的产品公告。",
+ auraAIText:"人工智能 Android 应用。开发内容包括聊天界面、图像处理、格式化回复和其他工具。",
+ medDexText:"在 AURA GAME 方向下开发的独立 2D 平台游戏。项目包含 30 个关卡，并已在 itch.io 发布页面。",
+ publishedPage:"游戏页面已发布",
+ itchLink:"查看 MED DEX 4 页面 ↗",
+ progressEyebrow:"项目历程",progressTitle:"从创意到开发。",
+ progressDesc:"AURA STAR 发展过程中的重要阶段。",
+ milestone1Title:"AURA STAR 成立",
+ milestone1Text:"AURA STAR 于 2026 年 12 月 11 日在阿斯特拉罕成立。",
+ milestone2Title:"游戏开发",
+ milestone2Text:"在 AURA GAME 方向下开发 MED DEX 4，项目包含 30 个关卡。",
+ milestone3Title:"MED DEX 4 发布",
+ milestone3Text:"游戏在 itch.io 获得公开页面。",
+ milestone4Title:"开发 AURA AI",
+ milestone4Text:"继续开发 Android 应用，包括界面、对话系统和图像支持。",
+ ongoing:"当前工作",
+ futureEyebrow:"长期构想",futureTitle:"展望未来。",
+ futureDesc:"部分项目仍处于概念阶段，并非已经上线的服务。",
+ futureBrowser:"AURA STAR 数字环境中的浏览器构想。",
+ futureStore:"数字产品和生态服务平台的概念。",
+ futureHumanity:"发展人道主义倡议和援助项目。",
+ charityEyebrow:"社会使命",charityTitle:"让科技创造价值。",
+ charityText:"AURA STAR 将人道主义工作视为未来的发展方向，计划支持帮助他人的倡议。",
+ charityNote:"此处介绍的是未来计划，并不代表已经开展募捐或慈善项目。",
+ contactEyebrow:"联系",contactTitle:"AURA STAR 正在成长。",
+ contactText:"欢迎未来的合作建议和建设性反馈。",
+ contactNote:"官方联系方式将在准备就绪后公布。",
+ rights:"版权所有。"
 },
 es:{
- navHome:"Inicio",navAbout:"Nosotros",navNews:"Noticias",navGames:"Juegos",navCharity:"Caridad",navContact:"Contacto",
- eyebrow:"UNA NUEVA GENERACIÓN DE IDEAS DIGITALES",
- heroText:"AURA STAR es un espacio de tecnología, creatividad, juegos y nuevas oportunidades. Creamos proyectos que abren las puertas al futuro.",
- explore:"Sobre nosotros",discoverGames:"Nuestros juegos",
- stat1:"Posibilidades ilimitadas",stat2:"Un nuevo capítulo",stat3:"Año de inicio",
- aboutEyebrow:"NUESTRA IDEA",aboutTitle:"Más que una empresa",
- aboutText:"AURA STAR es un proyecto digital en crecimiento que reúne tecnología, desarrollo de juegos, creatividad e ideas innovadoras. Nuestro objetivo es crear nuestro propio ecosistema de productos y servicios.",
- aboutText2:"Queremos desarrollar distintas áreas, desde el entretenimiento digital hasta iniciativas positivas. Cada proyecto forma parte de la historia de AURA STAR.",
- newsEyebrow:"NOVEDADES",newsTitle:"Noticias y eventos",
- newsDesc:"Sigue el crecimiento de AURA STAR. Aquí aparecerán actualizaciones, anuncios e información sobre nuevos proyectos.",
- newsLabel:"NOTICIAS DEL PROYECTO",news1Title:"El crecimiento de AURA STAR",
- news1Text:"Estamos ampliando el proyecto, su diseño y sus posibilidades futuras.",
- news2Title:"Nuevas ideas de juegos",news2Text:"Estamos desarrollando conceptos para futuros juegos y entretenimiento digital.",
- news3Title:"Nuevas direcciones",news3Text:"Planeamos desarrollar nuevos servicios, herramientas y proyectos creativos.",
- newsTag:"Actualización",
- gamesEyebrow:"UN MUNDO DE ENTRETENIMIENTO",gamesTitle:"Juegos de AURA STAR",
- gamesDesc:"Los juegos serán una parte importante de nuestro ecosistema. Aquí se presentarán nuestros propios proyectos.",
- game1Title:"AURA Universe",game1Text:"Explora mundos diferentes, descubre lugares y crea tu propia historia.",
- game2Title:"Star Legends",game2Text:"Entra en un universo fantástico lleno de aventuras y misterios.",
- game3Title:"AURA Racing",game3Text:"Compite, descubre circuitos y pon a prueba tus habilidades.",
- comingSoon:"Próximamente",
- charityEyebrow:"HACEMOS UN MUNDO MEJOR",charityTitle:"Caridad",
- charityText:"AURA STAR quiere apoyar iniciativas positivas y proyectos que ayuden a las personas y mejoren la sociedad.",
- charityText2:"En el futuro publicaremos información sobre programas solidarios, colaboraciones y formas de participar.",
- contactEyebrow:"CONTÁCTANOS",contactTitle:"Construyamos el futuro juntos",
- contactText:"¿Tienes una idea, propuesta o pregunta? Nos encantará escucharte.",
- contactButton:"Escríbenos",footerText:"Construyendo juntos el futuro."
+ navHome:"Inicio",navAbout:"Nosotros",navStructure:"Estructura",navProducts:"Productos",navProgress:"Progreso",navContact:"Contacto",
+ heroLabel:"ECOSISTEMA DIGITAL INDEPENDIENTE",
+ heroText:"Construimos un ecosistema independiente de productos digitales: desde inteligencia artificial hasta videojuegos interactivos y soluciones de software.",
+ heroButton:"Nuestros productos",heroButton2:"Sobre nosotros",
+ heroInfo1:"Fundación",heroInfo2:"Lugar de origen",heroInfo3:"Sector",
+ aboutEyebrow:"SOBRE NOSOTROS",aboutTitle:"Las ideas se convierten en productos.",
+ aboutText:"AURA STAR es un ecosistema digital independiente en desarrollo que reúne tecnología, software, videojuegos e iniciativas sociales.",
+ aboutPoint1:"Desarrollo independiente de software y productos digitales.",
+ aboutPoint2:"Proyectos de videojuegos y experiencias interactivas.",
+ aboutPoint3:"Un ecosistema conectado bajo la marca AURA STAR.",
+ structureEyebrow:"ESTRUCTURA",structureTitle:"Un ecosistema. Diferentes posibilidades.",
+ structureDesc:"AURA STAR reúne varias áreas de desarrollo.",
+ structureMain:"La marca principal y el ecosistema que conecta todos los proyectos.",
+ structureMainStatus:"Proyecto principal",
+ structureAI:"Área tecnológica dedicada a herramientas digitales inteligentes.",
+ structureGame:"Área de videojuegos de AURA STAR. Incluye MED DEX 4.",
+ structureSocial:"Concepto de espacio social digital y herramientas de comunicación.",
+ structureOS:"Concepto de plataforma de software y entorno operativo.",
+ structureHumanity:"Área humanitaria centrada en futuras iniciativas sociales.",
+ inDevelopment:"En desarrollo",conceptStage:"Concepto",
+ productsEyebrow:"PRODUCTOS",productsTitle:"Lo que estamos creando.",
+ productsDesc:"Proyectos reales en lugar de anuncios ficticios.",
+ auraAIText:"Aplicación Android con inteligencia artificial. Incluye interfaz de chat, procesamiento de imágenes y respuestas formateadas en desarrollo.",
+ medDexText:"Juego de plataformas 2D independiente desarrollado dentro de AURA GAME. Incluye 30 niveles y tiene página pública en itch.io.",
+ publishedPage:"Página del juego publicada",
+ itchLink:"Ver MED DEX 4 ↗",
+ progressEyebrow:"NUESTRO CAMINO",progressTitle:"De la idea al desarrollo.",
+ progressDesc:"Etapas importantes de AURA STAR.",
+ milestone1Title:"Fundación de AURA STAR",
+ milestone1Text:"AURA STAR se fundó en Astracán el 11 de diciembre de 2026.",
+ milestone2Title:"Desarrollo de videojuegos",
+ milestone2Text:"Creación de MED DEX 4 dentro de AURA GAME, con 30 niveles.",
+ milestone3Title:"Publicación de MED DEX 4",
+ milestone3Text:"El juego obtuvo una página pública en itch.io.",
+ milestone4Title:"Desarrollo de AURA AI",
+ milestone4Text:"Continúa el trabajo en la aplicación Android, su interfaz y sistema de conversación.",
+ ongoing:"TRABAJO ACTUAL",
+ futureEyebrow:"IDEAS A LARGO PLAZO",futureTitle:"Mirando hacia el futuro.",
+ futureDesc:"Algunas ideas siguen en fase conceptual.",
+ futureBrowser:"Idea de un navegador para el entorno digital AURA STAR.",
+ futureStore:"Concepto de una plataforma de productos y servicios digitales.",
+ futureHumanity:"Desarrollo de iniciativas humanitarias y proyectos de ayuda.",
+ charityEyebrow:"MISIÓN SOCIAL",charityTitle:"La tecnología debe aportar valor.",
+ charityText:"AURA STAR considera la labor humanitaria como una futura área de desarrollo.",
+ charityNote:"Esta sección describe planes futuros, no programas benéficos ya realizados.",
+ contactEyebrow:"CONTACTO",contactTitle:"AURA STAR está creciendo.",
+ contactText:"El proyecto está abierto a futuras colaboraciones y sugerencias.",
+ contactNote:"Los canales oficiales de contacto se publicarán cuando estén preparados.",
+ rights:"Todos los derechos reservados."
 },
 de:{
- navHome:"Startseite",navAbout:"Über uns",navNews:"Neuigkeiten",navGames:"Spiele",navCharity:"Wohltätigkeit",navContact:"Kontakt",
- eyebrow:"EINE NEUE GENERATION DIGITALER IDEEN",
- heroText:"AURA STAR ist ein Ort für Technologie, Kreativität, Spiele und neue Möglichkeiten. Wir entwickeln Projekte, die Türen zur Zukunft öffnen.",
- explore:"Über uns",discoverGames:"Unsere Spiele",
- stat1:"Unbegrenzte Möglichkeiten",stat2:"Ein neues Kapitel",stat3:"Projektstart",
- aboutEyebrow:"UNSERE IDEE",aboutTitle:"Mehr als nur ein Unternehmen",
- aboutText:"AURA STAR ist ein wachsendes digitales Projekt, das Technologie, Spieleentwicklung, Kreativität und innovative Ideen verbindet. Unser Ziel ist ein eigenes Ökosystem aus Produkten und Dienstleistungen.",
- aboutText2:"Wir möchten verschiedene Bereiche entwickeln, von digitaler Unterhaltung bis hin zu sinnvollen Initiativen. Jedes Projekt wird Teil der AURA-STAR-Geschichte.",
- newsEyebrow:"BLEIB INFORMIERT",newsTitle:"Neuigkeiten und Ereignisse",
- newsDesc:"Verfolge die Entwicklung von AURA STAR. Hier erscheinen Updates, Ankündigungen und Informationen zu neuen Projekten.",
- newsLabel:"PROJEKTNEWS",news1Title:"AURA STAR wächst",
- news1Text:"Wir arbeiten an der Erweiterung des Projekts, seinem Design und zukünftigen Möglichkeiten.",
- news2Title:"Neue Spielideen",news2Text:"Konzepte für zukünftige Spiele und digitale Unterhaltung werden entwickelt.",
- news3Title:"Neue Bereiche",news3Text:"Wir planen neue Dienste, Werkzeuge und kreative Projekte.",
- newsTag:"Aktualisierung",
- gamesEyebrow:"WELT DER UNTERHALTUNG",gamesTitle:"AURA STAR Spiele",
- gamesDesc:"Spiele werden ein wichtiger Teil unseres Ökosystems. Hier stellen wir unsere eigenen Spieleprojekte vor.",
- game1Title:"AURA Universe",game1Text:"Erkunde ungewöhnliche Welten, entdecke neue Orte und schreibe deine eigene Geschichte.",
- game2Title:"Star Legends",game2Text:"Tauche ein in ein Fantasy-Universum voller Abenteuer und Geheimnisse.",
- game3Title:"AURA Racing",game3Text:"Tritt an, entdecke neue Strecken und teste deine Fähigkeiten.",
- comingSoon:"Demnächst",
- charityEyebrow:"DIE WELT VERBESSERN",charityTitle:"Wohltätigkeit",
- charityText:"AURA STAR möchte positive Initiativen und Projekte unterstützen, die Menschen helfen und die Gesellschaft verbessern.",
- charityText2:"Informationen über Hilfsprogramme, Partnerschaften und Möglichkeiten zur Teilnahme werden hier künftig veröffentlicht.",
- contactEyebrow:"KONTAKT",contactTitle:"Lass uns gemeinsam die Zukunft gestalten",
- contactText:"Hast du eine Idee, einen Vorschlag oder eine Frage? Wir freuen uns auf deine Nachricht.",
- contactButton:"Schreib uns",footerText:"Gemeinsam die Zukunft gestalten."
+ navHome:"Start",navAbout:"Über uns",navStructure:"Struktur",navProducts:"Produkte",navProgress:"Fortschritt",navContact:"Kontakt",
+ heroLabel:"UNABHÄNGIGES DIGITALES ÖKOSYSTEM",
+ heroText:"Wir entwickeln ein unabhängiges Ökosystem digitaler Produkte – von künstlicher Intelligenz bis zu interaktiven Spielen und Softwarelösungen.",
+ heroButton:"Unsere Produkte",heroButton2:"Über uns",
+ heroInfo1:"Gründung",heroInfo2:"Gründungsort",heroInfo3:"Bereich",
+ aboutEyebrow:"ÜBER UNS",aboutTitle:"Aus Ideen werden Produkte.",
+ aboutText:"AURA STAR ist ein unabhängiges digitales Ökosystem im Aufbau, das Technologie, Softwareentwicklung, Spieleprojekte und soziale Initiativen verbindet.",
+ aboutPoint1:"Eigenständige Entwicklung von Software und digitalen Produkten.",
+ aboutPoint2:"Spieleprojekte und interaktive Erlebnisse.",
+ aboutPoint3:"Ein verbundenes Ökosystem unter der Marke AURA STAR.",
+ structureEyebrow:"STRUKTUR",structureTitle:"Ein Ökosystem. Viele Möglichkeiten.",
+ structureDesc:"AURA STAR vereint mehrere Entwicklungsbereiche.",
+ structureMain:"Die Hauptmarke und das Ökosystem, das alle Projekte verbindet.",
+ structureMainStatus:"Hauptprojekt",
+ structureAI:"Technologiebereich für intelligente digitale Werkzeuge.",
+ structureGame:"Der Spielebereich von AURA STAR, einschließlich MED DEX 4.",
+ structureSocial:"Konzept eines sozialen digitalen Raums und von Kommunikationstools.",
+ structureOS:"Konzept einer Softwareplattform und Betriebsumgebung.",
+ structureHumanity:"Humanitärer Bereich mit zukünftigen sozialen Initiativen.",
+ inDevelopment:"In Entwicklung",conceptStage:"Konzept",
+ productsEyebrow:"PRODUKTE",productsTitle:"Was wir entwickeln.",
+ productsDesc:"Echte Projekte statt erfundener Ankündigungen.",
+ auraAIText:"Eine Android-Anwendung mit künstlicher Intelligenz. Entwickelt werden Chat-Oberfläche, Bildverarbeitung und formatierte Antworten.",
+ medDexText:"Ein eigenständiges 2D-Plattformspiel innerhalb von AURA GAME. Das Projekt umfasst 30 Level und besitzt eine öffentliche itch.io-Seite.",
+ publishedPage:"Spielseite veröffentlicht",
+ itchLink:"MED DEX 4 ansehen ↗",
+ progressEyebrow:"UNSER WEG",progressTitle:"Von der Idee zur Entwicklung.",
+ progressDesc:"Wichtige Etappen in der Geschichte von AURA STAR.",
+ milestone1Title:"Gründung von AURA STAR",
+ milestone1Text:"AURA STAR wurde am 11. Dezember 2026 in Astrachan gegründet.",
+ milestone2Title:"Spieleentwicklung",
+ milestone2Text:"MED DEX 4 entstand innerhalb von AURA GAME und umfasst 30 Level.",
+ milestone3Title:"MED DEX 4 veröffentlicht",
+ milestone3Text:"Das Spiel erhielt eine öffentliche Seite auf itch.io.",
+ milestone4Title:"Entwicklung von AURA AI",
+ milestone4Text:"Die Arbeit an der Android-Anwendung und ihren Funktionen geht weiter.",
+ ongoing:"AKTUELLE ARBEIT",
+ futureEyebrow:"LANGFRISTIGE IDEEN",futureTitle:"Blick in die Zukunft.",
+ futureDesc:"Einige Ideen befinden sich noch in der Konzeptphase.",
+ futureBrowser:"Idee eines Browsers für die digitale AURA-STAR-Umgebung.",
+ futureStore:"Konzept einer Plattform für digitale Produkte und Dienste.",
+ futureHumanity:"Entwicklung humanitärer Initiativen und Hilfsprojekte.",
+ charityEyebrow:"SOZIALE MISSION",charityTitle:"Technologie soll etwas bewirken.",
+ charityText:"AURA STAR betrachtet humanitäre Arbeit als einen zukünftigen Entwicklungsbereich.",
+ charityNote:"Dieser Abschnitt beschreibt Pläne und keine bereits durchgeführten Spendenaktionen.",
+ contactEyebrow:"KONTAKT",contactTitle:"AURA STAR wächst.",
+ contactText:"Das Projekt ist offen für zukünftige Zusammenarbeit und Vorschläge.",
+ contactNote:"Offizielle Kontaktmöglichkeiten werden später veröffentlicht.",
+ rights:"Alle Rechte vorbehalten."
 },
 fr:{
- navHome:"Accueil",navAbout:"À propos",navNews:"Actualités",navGames:"Jeux",navCharity:"Solidarité",navContact:"Contact",
- eyebrow:"UNE NOUVELLE GÉNÉRATION D'IDÉES NUMÉRIQUES",
- heroText:"AURA STAR est un espace dédié à la technologie, à la créativité, aux jeux et aux nouvelles possibilités. Nous créons des projets qui ouvrent les portes de l'avenir.",
- explore:"À propos",discoverGames:"Nos jeux",
- stat1:"Possibilités illimitées",stat2:"Un nouveau chapitre",stat3:"Année de lancement",
- aboutEyebrow:"NOTRE IDÉE",aboutTitle:"Bien plus qu'une entreprise",
- aboutText:"AURA STAR est un projet numérique en développement qui rassemble technologie, création de jeux, créativité et idées innovantes. Notre objectif est de créer notre propre écosystème de produits et services.",
- aboutText2:"Nous souhaitons développer différents domaines, du divertissement numérique aux initiatives positives. Chaque projet fait partie de l'histoire d'AURA STAR.",
- newsEyebrow:"RESTEZ INFORMÉ",newsTitle:"Actualités et événements",
- newsDesc:"Suivez le développement d'AURA STAR. Les nouveautés et annonces seront publiées ici.",
- newsLabel:"ACTUALITÉS DU PROJET",news1Title:"Le développement d'AURA STAR",
- news1Text:"Nous travaillons à l'évolution du projet, de son design et de ses possibilités.",
- news2Title:"Nouvelles idées de jeux",news2Text:"Des concepts de futurs jeux et divertissements numériques sont en préparation.",
- news3Title:"Nouvelles directions",news3Text:"Nous prévoyons de développer de nouveaux services, outils et projets créatifs.",
- newsTag:"Mise à jour",
- gamesEyebrow:"UN MONDE DE DIVERTISSEMENT",gamesTitle:"Les jeux AURA STAR",
- gamesDesc:"Le jeu sera une partie importante de notre écosystème. Nos propres projets seront présentés ici.",
- game1Title:"AURA Universe",game1Text:"Explore des mondes étonnants, découvre de nouveaux lieux et crée ton histoire.",
- game2Title:"Star Legends",game2Text:"Entre dans un univers fantastique rempli d'aventures et de mystères.",
- game3Title:"AURA Racing",game3Text:"Participe aux courses, découvre des circuits et teste tes compétences.",
- comingSoon:"Bientôt",
- charityEyebrow:"RENDRE LE MONDE MEILLEUR",charityTitle:"Solidarité",
- charityText:"AURA STAR souhaite soutenir des initiatives positives et des projets qui aident les personnes et améliorent la société.",
- charityText2:"Des informations sur les programmes solidaires, les partenariats et les moyens de participer seront publiées ici.",
- contactEyebrow:"CONTACTEZ-NOUS",contactTitle:"Construisons l'avenir ensemble",
- contactText:"Une idée, une proposition ou une question ? Nous serons ravis de vous lire.",
- contactButton:"Nous écrire",footerText:"Construire l'avenir ensemble."
+ navHome:"Accueil",navAbout:"À propos",navStructure:"Structure",navProducts:"Produits",navProgress:"Parcours",navContact:"Contact",
+ heroLabel:"ÉCOSYSTÈME NUMÉRIQUE INDÉPENDANT",
+ heroText:"Nous construisons un écosystème indépendant de produits numériques, de l'intelligence artificielle aux jeux interactifs et aux solutions logicielles.",
+ heroButton:"Nos produits",heroButton2:"À propos",
+ heroInfo1:"Fondation",heroInfo2:"Origine",heroInfo3:"Domaine",
+ aboutEyebrow:"À PROPOS",aboutTitle:"Les idées deviennent des produits.",
+ aboutText:"AURA STAR est un écosystème numérique indépendant en développement réunissant technologie, logiciels, jeux et initiatives sociales.",
+ aboutPoint1:"Développement indépendant de logiciels et produits numériques.",
+ aboutPoint2:"Projets de jeux et expériences interactives.",
+ aboutPoint3:"Un écosystème uni sous la marque AURA STAR.",
+ structureEyebrow:"STRUCTURE",structureTitle:"Un écosystème. Plusieurs possibilités.",
+ structureDesc:"AURA STAR rassemble plusieurs domaines de développement.",
+ structureMain:"La marque principale et l'écosystème qui relie tous les projets.",
+ structureMainStatus:"Projet principal",
+ structureAI:"Domaine technologique consacré aux outils numériques intelligents.",
+ structureGame:"Domaine des jeux AURA STAR, comprenant MED DEX 4.",
+ structureSocial:"Concept d'espace social numérique et d'outils de communication.",
+ structureOS:"Concept de plateforme logicielle et d'environnement d'exploitation.",
+ structureHumanity:"Domaine humanitaire consacré aux futures initiatives sociales.",
+ inDevelopment:"En développement",conceptStage:"Concept",
+ productsEyebrow:"NOS PRODUITS",productsTitle:"Ce que nous créons.",
+ productsDesc:"Des projets réels plutôt que des annonces fictives.",
+ auraAIText:"Application Android utilisant l'intelligence artificielle. L'interface de discussion et le traitement d'images sont en développement.",
+ medDexText:"Jeu de plateforme 2D indépendant développé au sein d'AURA GAME. Il comprend 30 niveaux et possède une page publique sur itch.io.",
+ publishedPage:"Page du jeu publiée",
+ itchLink:"Voir MED DEX 4 ↗",
+ progressEyebrow:"NOTRE PARCOURS",progressTitle:"De l'idée au développement.",
+ progressDesc:"Les étapes importantes de l'histoire d'AURA STAR.",
+ milestone1Title:"Fondation d'AURA STAR",
+ milestone1Text:"AURA STAR a été fondé à Astrakhan le 11 décembre 2026.",
+ milestone2Title:"Développement de jeux",
+ milestone2Text:"Création de MED DEX 4 au sein d'AURA GAME, avec 30 niveaux.",
+ milestone3Title:"Publication de MED DEX 4",
+ milestone3Text:"Le jeu possède une page publique sur itch.io.",
+ milestone4Title:"Développement d'AURA AI",
+ milestone4Text:"Le travail se poursuit sur l'application Android, son interface et ses fonctionnalités.",
+ ongoing:"TRAVAIL EN COURS",
+ futureEyebrow:"IDÉES À LONG TERME",futureTitle:"Vers l'avenir.",
+ futureDesc:"Certaines idées sont encore au stade conceptuel.",
+ futureBrowser:"Idée d'un navigateur pour l'environnement numérique AURA STAR.",
+ futureStore:"Concept d'une plateforme de produits et services numériques.",
+ futureHumanity:"Développement d'initiatives humanitaires et de projets d'aide.",
+ charityEyebrow:"MISSION SOCIALE",charityTitle:"La technologie doit être utile.",
+ charityText:"AURA STAR considère l'action humanitaire comme un futur domaine de développement.",
+ charityNote:"Cette section présente des projets futurs et non des programmes déjà réalisés.",
+ contactEyebrow:"CONTACT",contactTitle:"AURA STAR se développe.",
+ contactText:"Le projet est ouvert aux futures collaborations et suggestions.",
+ contactNote:"Les canaux officiels seront publiés lorsqu'ils seront prêts.",
+ rights:"Tous droits réservés."
 },
 ar:{
- navHome:"الرئيسية",navAbout:"من نحن",navNews:"الأخبار",navGames:"الألعاب",navCharity:"الأعمال الخيرية",navContact:"اتصل بنا",
- eyebrow:"جيل جديد من الأفكار الرقمية",
- heroText:"AURA STAR مساحة للتكنولوجيا والإبداع والألعاب والفرص الجديدة. نصنع مشاريع تفتح أبواب المستقبل.",
- explore:"من نحن",discoverGames:"ألعابنا",
- stat1:"إمكانيات بلا حدود",stat2:"فصل جديد",stat3:"سنة انطلاق المشروع",
- aboutEyebrow:"فكرتنا",aboutTitle:"أكثر من مجرد شركة",
- aboutText:"AURA STAR مشروع رقمي متنامٍ يجمع التكنولوجيا وتطوير الألعاب والإبداع والأفكار المبتكرة. هدفنا بناء منظومة خاصة من المنتجات والخدمات.",
- aboutText2:"نطمح إلى تطوير مجالات مختلفة، من الترفيه الرقمي إلى المبادرات المفيدة. كل مشروع جديد يصبح جزءاً من قصة AURA STAR.",
- newsEyebrow:"تابع الجديد",newsTitle:"الأخبار والفعاليات",
- newsDesc:"تابع تطور AURA STAR. ستظهر هنا التحديثات والإعلانات ومعلومات المشاريع الجديدة.",
- newsLabel:"أخبار المشروع",news1Title:"تطوير AURA STAR",
- news1Text:"نعمل على توسيع المشروع وتحسين تصميمه وإمكاناته المستقبلية.",
- news2Title:"أفكار ألعاب جديدة",news2Text:"نعمل على تطوير أفكار لألعاب وترفيه رقمي في المستقبل.",
- news3Title:"مجالات جديدة",news3Text:"نخطط لتطوير خدمات وأدوات ومشاريع إبداعية جديدة.",
- newsTag:"تحديث",
- gamesEyebrow:"عالم الترفيه",gamesTitle:"ألعاب AURA STAR",
- gamesDesc:"ستصبح الألعاب جزءاً مهماً من منظومتنا. ستُعرض هنا مشاريع الألعاب الخاصة بنا.",
- game1Title:"AURA Universe",game1Text:"استكشف عوالم مختلفة واكتشف أماكن جديدة واصنع قصتك.",
- game2Title:"Star Legends",game2Text:"ادخل عالماً خيالياً مليئاً بالمغامرات والأسرار.",
- game3Title:"AURA Racing",game3Text:"تنافس واكتشف مسارات جديدة واختبر مهاراتك.",
- comingSoon:"قريباً",
- charityEyebrow:"لنجعل العالم أفضل",charityTitle:"الأعمال الخيرية",
- charityText:"تطمح AURA STAR إلى دعم المبادرات الإيجابية والمشاريع التي تساعد الناس وتحسن المجتمع.",
- charityText2:"ستظهر هنا مستقبلاً معلومات عن البرامج الخيرية والشراكات وطرق المشاركة.",
- contactEyebrow:"تواصل معنا",contactTitle:"لنبنِ المستقبل معاً",
- contactText:"هل لديك فكرة أو اقتراح أو سؤال؟ يسعدنا سماع رأيك.",
- contactButton:"راسلنا",footerText:"نبني المستقبل معاً."
+ navHome:"الرئيسية",navAbout:"من نحن",navStructure:"الهيكل",navProducts:"المنتجات",navProgress:"التقدم",navContact:"اتصل بنا",
+ heroLabel:"منظومة رقمية مستقلة",
+ heroText:"نبني منظومة مستقلة من المنتجات الرقمية، من الذكاء الاصطناعي إلى الألعاب التفاعلية والحلول البرمجية.",
+ heroButton:"منتجاتنا",heroButton2:"من نحن",
+ heroInfo1:"سنة التأسيس",heroInfo2:"مكان التأسيس",heroInfo3:"المجال",
+ aboutEyebrow:"عن الشركة",aboutTitle:"الأفكار تتحول إلى منتجات.",
+ aboutText:"AURA STAR منظومة رقمية مستقلة قيد التطوير تجمع التكنولوجيا والبرمجيات والألعاب والمبادرات الاجتماعية.",
+ aboutPoint1:"تطوير مستقل للبرمجيات والمنتجات الرقمية.",
+ aboutPoint2:"مشاريع ألعاب وتجارب تفاعلية.",
+ aboutPoint3:"منظومة موحدة تحت علامة AURA STAR.",
+ structureEyebrow:"الهيكل",structureTitle:"منظومة واحدة وإمكانات متعددة.",
+ structureDesc:"تجمع AURA STAR عدة مجالات للتطوير.",
+ structureMain:"العلامة الرئيسية والمنظومة التي تربط جميع المشاريع.",
+ structureMainStatus:"المشروع الرئيسي",
+ structureAI:"مجال تقني يركز على الأدوات الرقمية الذكية.",
+ structureGame:"مجال الألعاب في AURA STAR، ويشمل MED DEX 4.",
+ structureSocial:"مفهوم مساحة اجتماعية رقمية وأدوات للتواصل.",
+ structureOS:"مفهوم منصة برمجية وبيئة تشغيل.",
+ structureHumanity:"مجال إنساني يركز على المبادرات الاجتماعية المستقبلية.",
+ inDevelopment:"قيد التطوير",conceptStage:"فكرة",
+ productsEyebrow:"منتجاتنا",productsTitle:"ما نقوم بإنشائه.",
+ productsDesc:"مشاريع حقيقية بدلاً من الإعلانات الوهمية.",
+ auraAIText:"تطبيق Android يعتمد على الذكاء الاصطناعي. يجري تطوير واجهة المحادثة ومعالجة الصور.",
+ medDexText:"لعبة منصات ثنائية الأبعاد مستقلة ضمن AURA GAME. تضم 30 مستوى ولها صفحة عامة على itch.io.",
+ publishedPage:"تم نشر صفحة اللعبة",
+ itchLink:"زيارة صفحة MED DEX 4 ↗",
+ progressEyebrow:"رحلتنا",progressTitle:"من الفكرة إلى التطوير.",
+ progressDesc:"محطات مهمة في تاريخ AURA STAR.",
+ milestone1Title:"تأسيس AURA STAR",
+ milestone1Text:"تأسست AURA STAR في أستراخان في 11 ديسمبر 2026.",
+ milestone2Title:"تطوير الألعاب",
+ milestone2Text:"تطوير MED DEX 4 ضمن AURA GAME، وتضم اللعبة 30 مستوى.",
+ milestone3Title:"نشر MED DEX 4",
+ milestone3Text:"حصلت اللعبة على صفحة عامة على itch.io.",
+ milestone4Title:"تطوير AURA AI",
+ milestone4Text:"يتواصل العمل على تطبيق Android وواجهته وميزاته.",
+ ongoing:"العمل الحالي",
+ futureEyebrow:"أفكار مستقبلية",futureTitle:"نحو المستقبل.",
+ futureDesc:"بعض الأفكار لا تزال في المرحلة التصورية.",
+ futureBrowser:"فكرة متصفح ضمن البيئة الرقمية لـ AURA STAR.",
+ futureStore:"مفهوم منصة للمنتجات والخدمات الرقمية.",
+ futureHumanity:"تطوير المبادرات الإنسانية ومشاريع المساعدة.",
+ charityEyebrow:"المهمة الاجتماعية",charityTitle:"يجب أن تخدم التكنولوجيا الناس.",
+ charityText:"تعتبر AURA STAR العمل الإنساني مجالاً مستقبلياً للتطوير.",
+ charityNote:"يعرض هذا القسم خططاً مستقبلية وليس برامج خيرية منفذة.",
+ contactEyebrow:"التواصل",contactTitle:"AURA STAR في طور النمو.",
+ contactText:"المشروع منفتح على التعاون والاقتراحات المستقبلية.",
+ contactNote:"سيتم نشر قنوات الاتصال الرسمية عند تجهيزها.",
+ rights:"جميع الحقوق محفوظة."
 },
 ja:{
- navHome:"ホーム",navAbout:"会社概要",navNews:"ニュース",navGames:"ゲーム",navCharity:"慈善活動",navContact:"お問い合わせ",
- eyebrow:"デジタルアイデアの新しい世代",
- heroText:"AURA STARは、テクノロジー、創造性、ゲーム、新しい可能性のための空間です。未来への扉を開くプロジェクトを創造します。",
- explore:"会社概要",discoverGames:"ゲームを見る",
- stat1:"無限の可能性",stat2:"新しい章",stat3:"プロジェクト開始年",
- aboutEyebrow:"私たちの理念",aboutTitle:"単なる会社ではありません",
- aboutText:"AURA STARは、テクノロジー、ゲーム開発、創造性、革新的なアイデアを組み合わせた成長中のデジタルプロジェクトです。独自の製品とサービスのエコシステムを目指しています。",
- aboutText2:"デジタルエンターテインメントから社会に役立つ活動まで、さまざまな分野を発展させます。",
- newsEyebrow:"最新情報",newsTitle:"ニュースとイベント",
- newsDesc:"AURA STARの成長をチェックしてください。更新情報や新しいプロジェクトのお知らせを掲載します。",
- newsLabel:"プロジェクトニュース",news1Title:"AURA STARの成長",
- news1Text:"プロジェクトの拡大、デザイン、将来の機能に取り組んでいます。",
- news2Title:"新しいゲームのアイデア",news2Text:"未来のゲームとデジタルエンターテインメントの構想を開発中です。",
- news3Title:"新しい分野",news3Text:"新しいサービス、ツール、創造的なプロジェクトを計画しています。",
- newsTag:"更新",
- gamesEyebrow:"エンターテインメントの世界",gamesTitle:"AURA STARのゲーム",
- gamesDesc:"ゲームは私たちのエコシステムの重要な一部になります。独自のゲームをここで紹介します。",
- game1Title:"AURA Universe",game1Text:"不思議な世界を探索し、新しい場所を発見して、自分の物語を作りましょう。",
- game2Title:"Star Legends",game2Text:"冒険と謎に満ちたファンタジーの世界へ。",
- game3Title:"AURA Racing",game3Text:"競争し、新しいコースを発見し、スキルを試しましょう。",
- comingSoon:"近日公開",
- charityEyebrow:"世界をより良く",charityTitle:"慈善活動",
- charityText:"AURA STARは、人々を助け、社会をより良くする前向きな活動やプロジェクトを支援したいと考えています。",
- charityText2:"今後、慈善プログラム、パートナーシップ、参加方法について紹介します。",
- contactEyebrow:"お問い合わせ",contactTitle:"一緒に未来を作りましょう",
- contactText:"アイデアや提案、質問がありますか？ぜひご連絡ください。",
- contactButton:"メールを送る",footerText:"一緒に未来を創造します。"
+ navHome:"ホーム",navAbout:"概要",navStructure:"構成",navProducts:"製品",navProgress:"歩み",navContact:"連絡先",
+ heroLabel:"独立したデジタルエコシステム",
+ heroText:"人工知能からインタラクティブゲーム、ソフトウェアまで、独自のデジタル製品エコシステムを構築しています。",
+ heroButton:"製品を見る",heroButton2:"会社概要",
+ heroInfo1:"設立年",heroInfo2:"設立地",heroInfo3:"分野",
+ aboutEyebrow:"会社概要",aboutTitle:"アイデアを製品へ。",
+ aboutText:"AURA STARは、テクノロジー、ソフトウェア開発、ゲーム、社会的活動を組み合わせた独立したデジタルエコシステムです。",
+ aboutPoint1:"ソフトウェアとデジタル製品の独自開発。",
+ aboutPoint2:"ゲームプロジェクトとインタラクティブな体験。",
+ aboutPoint3:"AURA STARブランドの統合エコシステム。",
+ structureEyebrow:"構成",structureTitle:"一つのエコシステム、多様な可能性。",
+ structureDesc:"AURA STARは複数の開発分野で構成されています。",
+ structureMain:"すべての分野と製品をつなぐメインブランド。",
+ structureMainStatus:"主要プロジェクト",
+ structureAI:"知的なデジタルツールを開発する技術分野。",
+ structureGame:"AURA STARのゲーム分野。MED DEX 4を含みます。",
+ structureSocial:"デジタル交流空間とコミュニケーションツールの構想。",
+ structureOS:"ソフトウェアプラットフォームとOS環境の構想。",
+ structureHumanity:"将来の社会活動に焦点を当てた人道分野。",
+ inDevelopment:"開発中",conceptStage:"構想段階",
+ productsEyebrow:"製品",productsTitle:"私たちが開発しているもの。",
+ productsDesc:"架空の発表ではなく、実際のプロジェクトを紹介します。",
+ auraAIText:"人工知能を搭載したAndroidアプリ。チャット画面や画像処理などの機能を開発しています。",
+ medDexText:"AURA GAME内で開発された独立した2Dプラットフォームゲーム。30ステージがあり、itch.ioで公開ページを持っています。",
+ publishedPage:"ゲームページ公開済み",
+ itchLink:"MED DEX 4を見る ↗",
+ progressEyebrow:"歩み",progressTitle:"アイデアから開発へ。",
+ progressDesc:"AURA STARの重要な歩み。",
+ milestone1Title:"AURA STAR設立",
+ milestone1Text:"AURA STARは2026年12月11日にアストラハンで設立されました。",
+ milestone2Title:"ゲーム開発",
+ milestone2Text:"AURA GAMEの一環として30ステージのMED DEX 4を開発。",
+ milestone3Title:"MED DEX 4公開",
+ milestone3Text:"itch.ioにゲームの公開ページを作成しました。",
+ milestone4Title:"AURA AI開発",
+ milestone4Text:"Androidアプリの画面、会話システム、画像対応などを開発中です。",
+ ongoing:"現在の取り組み",
+ futureEyebrow:"長期的な構想",futureTitle:"未来を見据えて。",
+ futureDesc:"一部のアイデアはまだ構想段階です。",
+ futureBrowser:"AURA STARのデジタル環境向けブラウザーの構想。",
+ futureStore:"デジタル製品とサービスのプラットフォーム構想。",
+ futureHumanity:"人道支援活動と支援プロジェクトの発展。",
+ charityEyebrow:"社会的使命",charityTitle:"テクノロジーで社会に貢献する。",
+ charityText:"AURA STARは人道支援を将来の活動分野として考えています。",
+ charityNote:"このセクションは将来の計画を紹介するもので、実施済みの活動ではありません。",
+ contactEyebrow:"お問い合わせ",contactTitle:"AURA STARは成長しています。",
+ contactText:"将来の協力や提案を歓迎します。",
+ contactNote:"公式連絡先は準備が整い次第公開します。",
+ rights:"無断転載を禁じます。"
 },
 pt:{
- navHome:"Início",navAbout:"Sobre",navNews:"Notícias",navGames:"Jogos",navCharity:"Caridade",navContact:"Contato",
- eyebrow:"UMA NOVA GERAÇÃO DE IDEIAS DIGITAIS",
- heroText:"AURA STAR é um espaço para tecnologia, criatividade, jogos e novas oportunidades. Criamos projetos que abrem as portas para o futuro.",
- explore:"Sobre nós",discoverGames:"Nossos jogos",
- stat1:"Possibilidades ilimitadas",stat2:"Um novo capítulo",stat3:"Ano de lançamento",
- aboutEyebrow:"NOSSA IDEIA",aboutTitle:"Mais do que uma empresa",
- aboutText:"AURA STAR é um projeto digital em crescimento que reúne tecnologia, desenvolvimento de jogos, criatividade e ideias inovadoras. Nosso objetivo é criar um ecossistema próprio de produtos e serviços.",
- aboutText2:"Queremos desenvolver diferentes áreas, do entretenimento digital a iniciativas positivas. Cada projeto faz parte da história da AURA STAR.",
- newsEyebrow:"FIQUE ATUALIZADO",newsTitle:"Notícias e eventos",
- newsDesc:"Acompanhe o crescimento da AURA STAR. Atualizações, anúncios e informações sobre novos projetos estarão aqui.",
- newsLabel:"NOTÍCIAS DO PROJETO",news1Title:"O crescimento da AURA STAR",
- news1Text:"Estamos trabalhando na expansão do projeto, no design e nas possibilidades futuras.",
- news2Title:"Novas ideias de jogos",news2Text:"Estamos desenvolvendo conceitos para futuros jogos e entretenimento digital.",
- news3Title:"Novas direções",news3Text:"Planejamos desenvolver novos serviços, ferramentas e projetos criativos.",
- newsTag:"Atualização",
- gamesEyebrow:"MUNDO DO ENTRETENIMENTO",gamesTitle:"Jogos AURA STAR",
- gamesDesc:"Os jogos serão uma parte importante do nosso ecossistema. Nossos projetos serão apresentados aqui.",
- game1Title:"AURA Universe",game1Text:"Explore mundos diferentes, descubra lugares e crie sua própria história.",
- game2Title:"Star Legends",game2Text:"Entre em um universo de fantasia cheio de aventuras e mistérios.",
- game3Title:"AURA Racing",game3Text:"Compita, descubra pistas e teste suas habilidades.",
- comingSoon:"Em breve",
- charityEyebrow:"TORNANDO O MUNDO MELHOR",charityTitle:"Caridade",
- charityText:"AURA STAR deseja apoiar iniciativas positivas e projetos que ajudem as pessoas e melhorem a sociedade.",
- charityText2:"No futuro, publicaremos informações sobre programas solidários, parcerias e formas de participação.",
- contactEyebrow:"FALE CONOSCO",contactTitle:"Vamos construir o futuro juntos",
- contactText:"Tem uma ideia, sugestão ou pergunta? Adoraríamos ouvir você.",
- contactButton:"Enviar mensagem",footerText:"Construindo o futuro juntos."
+ navHome:"Início",navAbout:"Sobre",navStructure:"Estrutura",navProducts:"Produtos",navProgress:"Progresso",navContact:"Contato",
+ heroLabel:"ECOSSISTEMA DIGITAL INDEPENDENTE",
+ heroText:"Construímos um ecossistema independente de produtos digitais, da inteligência artificial aos jogos interativos e soluções de software.",
+ heroButton:"Nossos produtos",heroButton2:"Sobre nós",
+ heroInfo1:"Fundação",heroInfo2:"Origem",heroInfo3:"Área",
+ aboutEyebrow:"SOBRE",aboutTitle:"Ideias tornam-se produtos.",
+ aboutText:"AURA STAR é um ecossistema digital independente em desenvolvimento que reúne tecnologia, software, jogos e iniciativas sociais.",
+ aboutPoint1:"Desenvolvimento independente de software e produtos digitais.",
+ aboutPoint2:"Projetos de jogos e experiências interativas.",
+ aboutPoint3:"Um ecossistema integrado sob a marca AURA STAR.",
+ structureEyebrow:"ESTRUTURA",structureTitle:"Um ecossistema. Diferentes possibilidades.",
+ structureDesc:"AURA STAR reúne várias áreas de desenvolvimento.",
+ structureMain:"A marca principal e o ecossistema que conecta todos os projetos.",
+ structureMainStatus:"Projeto principal",
+ structureAI:"Área tecnológica dedicada a ferramentas digitais inteligentes.",
+ structureGame:"Área de jogos da AURA STAR, incluindo MED DEX 4.",
+ structureSocial:"Conceito de espaço social digital e ferramentas de comunicação.",
+ structureOS:"Conceito de plataforma de software e ambiente operacional.",
+ structureHumanity:"Área humanitária dedicada a futuras iniciativas sociais.",
+ inDevelopment:"Em desenvolvimento",conceptStage:"Conceito",
+ productsEyebrow:"PRODUTOS",productsTitle:"O que estamos criando.",
+ productsDesc:"Projetos reais em vez de anúncios fictícios.",
+ auraAIText:"Aplicativo Android com inteligência artificial. A interface de conversa e o processamento de imagens estão em desenvolvimento.",
+ medDexText:"Jogo de plataforma 2D independente desenvolvido dentro da AURA GAME. Possui 30 níveis e uma página pública no itch.io.",
+ publishedPage:"Página do jogo publicada",
+ itchLink:"Ver MED DEX 4 ↗",
+ progressEyebrow:"NOSSA JORNADA",progressTitle:"Da ideia ao desenvolvimento.",
+ progressDesc:"Etapas importantes da história da AURA STAR.",
+ milestone1Title:"Fundação da AURA STAR",
+ milestone1Text:"A AURA STAR foi fundada em Astrakhan em 11 de dezembro de 2026.",
+ milestone2Title:"Desenvolvimento de jogos",
+ milestone2Text:"Criação do MED DEX 4 dentro da AURA GAME, com 30 níveis.",
+ milestone3Title:"Publicação do MED DEX 4",
+ milestone3Text:"O jogo recebeu uma página pública no itch.io.",
+ milestone4Title:"Desenvolvimento da AURA AI",
+ milestone4Text:"O trabalho continua no aplicativo Android, interface e recursos.",
+ ongoing:"TRABALHO ATUAL",
+ futureEyebrow:"IDEIAS DE LONGO PRAZO",futureTitle:"Olhando para o futuro.",
+ futureDesc:"Algumas ideias ainda estão na fase conceitual.",
+ futureBrowser:"Ideia de um navegador para o ambiente digital AURA STAR.",
+ futureStore:"Conceito de plataforma de produtos e serviços digitais.",
+ futureHumanity:"Desenvolvimento de iniciativas humanitárias e projetos de ajuda.",
+ charityEyebrow:"MISSÃO SOCIAL",charityTitle:"A tecnologia deve fazer a diferença.",
+ charityText:"A AURA STAR considera o trabalho humanitário uma área futura de desenvolvimento.",
+ charityNote:"Esta seção descreve planos futuros, não programas de caridade já realizados.",
+ contactEyebrow:"CONTATO",contactTitle:"A AURA STAR está crescendo.",
+ contactText:"O projeto está aberto a futuras colaborações e sugestões.",
+ contactNote:"Os canais oficiais serão publicados quando estiverem prontos.",
+ rights:"Todos os direitos reservados."
 },
 it:{
- navHome:"Home",navAbout:"Chi siamo",navNews:"Notizie",navGames:"Giochi",navCharity:"Beneficenza",navContact:"Contatti",
- eyebrow:"UNA NUOVA GENERAZIONE DI IDEE DIGITALI",
- heroText:"AURA STAR è uno spazio dedicato alla tecnologia, alla creatività, ai giochi e alle nuove opportunità. Creiamo progetti che aprono le porte al futuro.",
- explore:"Chi siamo",discoverGames:"I nostri giochi",
- stat1:"Possibilità illimitate",stat2:"Un nuovo capitolo",stat3:"Anno di lancio",
- aboutEyebrow:"LA NOSTRA IDEA",aboutTitle:"Più di una semplice azienda",
- aboutText:"AURA STAR è un progetto digitale in crescita che unisce tecnologia, sviluppo di giochi, creatività e idee innovative. Il nostro obiettivo è creare un ecosistema di prodotti e servizi.",
- aboutText2:"Vogliamo sviluppare diversi settori, dall'intrattenimento digitale alle iniziative positive. Ogni progetto diventa parte della storia di AURA STAR.",
- newsEyebrow:"RESTA AGGIORNATO",newsTitle:"Notizie ed eventi",
- newsDesc:"Segui la crescita di AURA STAR. Qui appariranno aggiornamenti, annunci e informazioni sui nuovi progetti.",
- newsLabel:"NOTIZIE DEL PROGETTO",news1Title:"La crescita di AURA STAR",
- news1Text:"Stiamo lavorando all'espansione del progetto, al design e alle possibilità future.",
- news2Title:"Nuove idee di gioco",news2Text:"Stiamo sviluppando idee per futuri giochi e intrattenimento digitale.",
- news3Title:"Nuove direzioni",news3Text:"Pianifichiamo nuovi servizi, strumenti e progetti creativi.",
- newsTag:"Aggiornamento",
- gamesEyebrow:"MONDO DELL'INTRATTENIMENTO",gamesTitle:"Giochi AURA STAR",
- gamesDesc:"I giochi diventeranno una parte importante del nostro ecosistema. Qui presenteremo i nostri progetti.",
- game1Title:"AURA Universe",game1Text:"Esplora mondi insoliti, scopri nuovi luoghi e crea la tua storia.",
- game2Title:"Star Legends",game2Text:"Entra in un universo fantastico pieno di avventure e misteri.",
- game3Title:"AURA Racing",game3Text:"Competi, scopri nuovi circuiti e metti alla prova le tue abilità.",
- comingSoon:"Prossimamente",
- charityEyebrow:"RENDIAMO IL MONDO MIGLIORE",charityTitle:"Beneficenza",
- charityText:"AURA STAR vuole sostenere iniziative positive e progetti che aiutano le persone e migliorano la società.",
- charityText2:"In futuro pubblicheremo informazioni sui programmi di beneficenza, sulle collaborazioni e sulle modalità di partecipazione.",
- contactEyebrow:"CONTATTACI",contactTitle:"Costruiamo insieme il futuro",
- contactText:"Hai un'idea, un suggerimento o una domanda? Saremo felici di ascoltarti.",
- contactButton:"Scrivici",footerText:"Costruiamo insieme il futuro."
+ navHome:"Home",navAbout:"Chi siamo",navStructure:"Struttura",navProducts:"Prodotti",navProgress:"Percorso",navContact:"Contatti",
+ heroLabel:"ECOSISTEMA DIGITALE INDIPENDENTE",
+ heroText:"Costruiamo un ecosistema indipendente di prodotti digitali, dall'intelligenza artificiale ai giochi interattivi e alle soluzioni software.",
+ heroButton:"I nostri prodotti",heroButton2:"Chi siamo",
+ heroInfo1:"Fondazione",heroInfo2:"Origine",heroInfo3:"Settore",
+ aboutEyebrow:"CHI SIAMO",aboutTitle:"Le idee diventano prodotti.",
+ aboutText:"AURA STAR è un ecosistema digitale indipendente in sviluppo che unisce tecnologia, software, giochi e iniziative sociali.",
+ aboutPoint1:"Sviluppo indipendente di software e prodotti digitali.",
+ aboutPoint2:"Progetti di gioco ed esperienze interattive.",
+ aboutPoint3:"Un ecosistema integrato sotto il marchio AURA STAR.",
+ structureEyebrow:"STRUTTURA",structureTitle:"Un ecosistema. Diverse possibilità.",
+ structureDesc:"AURA STAR riunisce diverse aree di sviluppo.",
+ structureMain:"Il marchio principale e l'ecosistema che collega tutti i progetti.",
+ structureMainStatus:"Progetto principale",
+ structureAI:"Area tecnologica dedicata agli strumenti digitali intelligenti.",
+ structureGame:"Area gaming di AURA STAR, che include MED DEX 4.",
+ structureSocial:"Concetto di spazio sociale digitale e strumenti di comunicazione.",
+ structureOS:"Concetto di piattaforma software e ambiente operativo.",
+ structureHumanity:"Area umanitaria dedicata a future iniziative sociali.",
+ inDevelopment:"In sviluppo",conceptStage:"Concetto",
+ productsEyebrow:"PRODOTTI",productsTitle:"Cosa stiamo creando.",
+ productsDesc:"Progetti reali invece di annunci inventati.",
+ auraAIText:"Applicazione Android basata sull'intelligenza artificiale. Sono in sviluppo l'interfaccia di chat e l'elaborazione delle immagini.",
+ medDexText:"Gioco platform 2D indipendente sviluppato all'interno di AURA GAME. Include 30 livelli e una pagina pubblica su itch.io.",
+ publishedPage:"Pagina del gioco pubblicata",
+ itchLink:"Visita MED DEX 4 ↗",
+ progressEyebrow:"IL NOSTRO PERCORSO",progressTitle:"Dall'idea allo sviluppo.",
+ progressDesc:"Le tappe importanti della storia di AURA STAR.",
+ milestone1Title:"Fondazione di AURA STAR",
+ milestone1Text:"AURA STAR è stata fondata ad Astrakhan l'11 dicembre 2026.",
+ milestone2Title:"Sviluppo dei giochi",
+ milestone2Text:"Creazione di MED DEX 4 all'interno di AURA GAME, con 30 livelli.",
+ milestone3Title:"Pubblicazione di MED DEX 4",
+ milestone3Text:"Il gioco ha ottenuto una pagina pubblica su itch.io.",
+ milestone4Title:"Sviluppo di AURA AI",
+ milestone4Text:"Continua il lavoro sull'applicazione Android, sull'interfaccia e sulle funzionalità.",
+ ongoing:"LAVORO ATTUALE",
+ futureEyebrow:"IDEE A LUNGO TERMINE",futureTitle:"Guardando al futuro.",
+ futureDesc:"Alcune idee sono ancora in fase concettuale.",
+ futureBrowser:"Idea di un browser per l'ambiente digitale AURA STAR.",
+ futureStore:"Concetto di piattaforma per prodotti e servizi digitali.",
+ futureHumanity:"Sviluppo di iniziative umanitarie e progetti di aiuto.",
+ charityEyebrow:"MISSIONE SOCIALE",charityTitle:"La tecnologia deve essere utile.",
+ charityText:"AURA STAR considera il lavoro umanitario una futura area di sviluppo.",
+ charityNote:"Questa sezione descrive progetti futuri, non programmi già realizzati.",
+ contactEyebrow:"CONTATTI",contactTitle:"AURA STAR sta crescendo.",
+ contactText:"Il progetto è aperto a future collaborazioni e suggerimenti.",
+ contactNote:"I canali ufficiali saranno pubblicati quando saranno pronti.",
+ rights:"Tutti i diritti riservati."
 }
 };
 
-/* LANGUAGE SYSTEM */
+/* LANGUAGE */
 const languageSelect=document.getElementById("language");
 
 function changeLanguage(lang){
- const dict=translations[lang] || translations.ru;
-
+ const dict=translations[lang]||translations.ru;
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.body.classList.toggle("rtl",lang==="ar");
 
- document.querySelectorAll("[data-t]").forEach(element=>{
-  const key=element.dataset.t;
-  element.textContent=dict[key] ?? translations.en[key] ?? "";
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const key=el.dataset.t;
+  el.textContent=dict[key]??translations.en[key]??translations.ru[key]??"";
  });
 
  languageSelect.value=lang;
@@ -853,7 +1372,7 @@ languageSelect.addEventListener("change",()=>{
  changeLanguage(languageSelect.value);
 });
 
-/* MENU SYSTEM */
+/* MOBILE MENU */
 const menu=document.getElementById("mobileMenu");
 const menuBtn=document.getElementById("menuBtn");
 const closeBtn=document.getElementById("closeMenu");
@@ -869,36 +1388,27 @@ function openMenu(){
 }
 
 menuBtn.addEventListener("click",()=>{
- if(menu.classList.contains("open"))closeMenu();
- else openMenu();
+ menu.classList.contains("open")?closeMenu():openMenu();
 });
 
 closeBtn.addEventListener("click",closeMenu);
 
-/* Automatically close after choosing a section */
 document.querySelectorAll(".mobile-menu a").forEach(link=>{
  link.addEventListener("click",closeMenu);
 });
 
-/* Close when tapping outside the menu */
 document.addEventListener("click",event=>{
- if(!menu.contains(event.target)&&
-    !menuBtn.contains(event.target)){
+ if(!menu.contains(event.target)&&!menuBtn.contains(event.target)){
   closeMenu();
  }
 });
 
-/* Close with Escape */
 document.addEventListener("keydown",event=>{
  if(event.key==="Escape")closeMenu();
 });
 
-/* Close when scrolling */
-window.addEventListener("scroll",()=>{
- if(menu.classList.contains("open"))closeMenu();
-},{passive:true});
+window.addEventListener("scroll",closeMenu,{passive:true});
 
-/* Close when changing to desktop layout */
 window.addEventListener("resize",()=>{
  if(window.innerWidth>900)closeMenu();
 });
@@ -908,10 +1418,8 @@ let savedLanguage="ru";
 try{
  savedLanguage=localStorage.getItem("aura-language")||"ru";
 }catch(e){}
+
 changeLanguage(translations[savedLanguage]?savedLanguage:"ru");
 </script>
-
-
 </body>
 </html>
-
